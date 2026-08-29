@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved Properties — HAVEN Real Estate</title>
+  <meta name="description"
+    content="Manage your favorite saved residences, compare specs, and schedule private viewings.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body id="saved-properties-page">
+
+  <!-- Header -->
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header between">
+        <div>
+          <span class="eyebrow">SAVED COLLECTION</span>
+          <h1 style="font-size: clamp(2.2rem, 4vw, 3.5rem);" id="saved-header-title">Saved Properties</h1>
+        </div>
+
+        <button class="btn btn-outline btn-sm" id="btn-clear-all-saved" style="display: none;">
+          Clear All Saved
+        </button>
+      </div>
+
+      <div class="properties-grid" id="saved-properties-grid">
+        <!-- Dynamically rendered via JS -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Core JS Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    window.HavenSavedController = (function () {
+      function render() {
+        window.HavenComponents.renderHeader('saved');
+        window.HavenComponents.renderFooter();
+
+        const favIds = window.HavenStorage ? window.HavenStorage.getFavorites() : [];
+        const all = window.HavenUtils ? window.HavenUtils.getAllProperties() : [];
+        const savedProps = all.filter(p => favIds.includes(String(p.id)));
+
+        const titleEl = document.getElementById('saved-header-title');
+        const clearBtn = document.getElementById('btn-clear-all-saved');
+        const gridContainer = document.getElementById('saved-properties-grid');
+
+        if (titleEl) {
+          titleEl.textContent = `Saved Properties (${savedProps.length})`;
+        }
+
+        if (clearBtn) {
+          clearBtn.style.display = savedProps.length > 0 ? 'inline-flex' : 'none';
+          clearBtn.onclick = () => {
+            if (confirm('Are you sure you want to remove all saved properties?')) {
+              localStorage.setItem('haven_favorites', JSON.stringify([]));
+              window.dispatchEvent(new CustomEvent('haven:favorites-changed', { detail: { favorites: [] } }));
+              window.HavenUtils.createToast('Cleared all saved properties', 'info');
+              render();
+            }
+          };
+        }
+
+        if (!gridContainer) return;
+
+        if (savedProps.length === 0) {
+          gridContainer.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <div class="empty-state-icon"><i data-lucide="heart-off"></i></div>
+              <h3 class="empty-state-title">No saved properties yet</h3>
+              <p class="empty-state-text">Start exploring luxury homes, villas, and penthouses, and save the ones you love.</p>
+              <a href="properties.html" class="btn btn-primary">Discover Properties</a>
+            </div>
+          `;
+          if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+        } else {
+          gridContainer.innerHTML = savedProps.map(p => window.HavenComponents.renderPropertyCard(p)).join('');
+          if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+        }
+      }
+
+      return {
+        init: render,
+        refresh: render
+      };
+    })();
+
+    document.addEventListener('DOMContentLoaded', () => {
+      window.HavenSavedController.init();
+    });
+  </script>
+</body>
+
+</html>

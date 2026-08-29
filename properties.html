@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties Portfolio — HAVEN Real Estate</title>
+  <meta name="description"
+    content="Discover luxury villas, architectural houses, penthouses, and executive apartments for sale and rent across Pakistan.">
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body id="properties-discovery-page">
+
+  <!-- Site Header -->
+  <header id="site-header"></header>
+
+  <main style="display: flex; flex-direction: column; min-height: calc(100vh - var(--header-height));">
+
+    <!-- DISCOVERY SUB-HEADER & SEGMENT SWITCHER -->
+    <div
+      style="background-color: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 1.5rem 2.5rem;">
+      <div
+        style="max-width: 1600px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+
+        <div>
+          <span class="eyebrow" style="margin-bottom: 0.2rem;">MARKETPLACE DISCOVERY</span>
+          <h1 style="font-size: clamp(1.8rem, 3vw, 2.5rem); margin: 0; line-height: 1;">Residences Portfolio</h1>
+        </div>
+
+        <!-- SLEEK EDITORIAL INTENT SWITCHER (BUY | RENT | ALL) -->
+        <div style="display: flex; align-items: center; gap: 1.25rem;">
+          <div class="intent-segment-switcher">
+            <button class="intent-tab-btn active" id="btn-intent-all" data-type="all">ALL (42)</button>
+            <button class="intent-tab-btn" id="btn-intent-buy" data-type="buy">FOR SALE</button>
+            <button class="intent-tab-btn" id="btn-intent-rent" data-type="rent">FOR RENT</button>
+          </div>
+
+          <button id="btn-toggle-filters" class="btn btn-outline btn-sm" style="gap: 0.5rem;">
+            <i data-lucide="sliders-horizontal" style="width: 14px; height: 14px;"></i>
+            <span>FILTERS</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN DISCOVERY SPLIT VIEW (PROPERTY LIST + LEAFLET MAP) -->
+    <div style="display: grid; grid-template-columns: 1fr 48%; flex: 1; min-height: 0;" id="discovery-split-container">
+
+      <!-- PROPERTY LIST COLUMN -->
+      <div style="padding: 2.5rem; overflow-y: auto; height: calc(100vh - var(--header-height) - 90px);">
+        <!-- Active Quick Filter Chips -->
+        <div
+          style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; flex-wrap: wrap; gap: 1rem;">
+          <div id="results-count-text"
+            style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);">
+            SHOWING 42 PROPERTIES
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 0.75rem;">
+            <span
+              style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);">SORT
+              BY:</span>
+            <select id="discovery-sort-select" class="form-select"
+              style="width: 170px; padding: 0.35rem 0.5rem; font-size: 0.8rem;">
+              <option value="featured">Featured First</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="area-desc">Square Feet: Largest</option>
+              <option value="newest">Newest Listings</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PROPERTY CARDS GRID -->
+        <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 2.5rem 2rem;"
+          id="discovery-properties-grid">
+          <!-- Dynamically populated via js/properties.js -->
+        </div>
+      </div>
+
+      <!-- INTERACTIVE MAP COLUMN -->
+      <div
+        style="position: sticky; top: var(--header-height); height: calc(100vh - var(--header-height) - 90px); border-left: 1px solid var(--border-color);">
+        <div id="discovery-map" style="width: 100%; height: 100%;"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FILTER DRAWER MODAL -->
+  <div id="filter-drawer-backdrop" class="filter-drawer-backdrop"></div>
+  <div id="filter-drawer" class="filter-drawer">
+    <div
+      style="padding: 2rem; border-bottom: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center;">
+      <h3 style="font-family: var(--font-serif); font-size: 1.6rem;">Filter Properties</h3>
+      <button id="close-filter-drawer" class="action-icon-btn"><i data-lucide="x"></i></button>
+    </div>
+
+    <div style="padding: 2rem; overflow-y: auto; display: flex; flex-direction: column; gap: 2rem; flex: 1;">
+      <div class="form-group">
+        <label class="form-label">Location / City</label>
+        <select id="filter-city" class="form-select">
+          <option value="all">All Cities</option>
+          <option value="Islamabad">Islamabad</option>
+          <option value="Lahore">Lahore</option>
+          <option value="Karachi">Karachi</option>
+          <option value="Rawalpindi">Rawalpindi</option>
+          <option value="Peshawar">Peshawar</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <div class="filter-chip-group" id="filter-category-chips">
+          <button class="chip-btn active" data-cat="all">ALL</button>
+          <button class="chip-btn" data-cat="Villa">VILLA</button>
+          <button class="chip-btn" data-cat="House">HOUSE</button>
+          <button class="chip-btn" data-cat="Apartment">APARTMENT</button>
+          <button class="chip-btn" data-cat="Penthouse">PENTHOUSE</button>
+          <button class="chip-btn" data-cat="Plot">PLOT</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Bedrooms</label>
+        <div class="filter-chip-group" id="filter-beds-chips">
+          <button class="chip-btn active" data-beds="any">ANY</button>
+          <button class="chip-btn" data-beds="2">2+</button>
+          <button class="chip-btn" data-beds="3">3+</button>
+          <button class="chip-btn" data-beds="4">4+</button>
+          <button class="chip-btn" data-beds="5">5+</button>
+        </div>
+      </div>
+    </div>
+
+    <div
+      style="padding: 1.5rem 2rem; border-top: 1px solid var(--border-color); display: flex; justify-content: space-between; align-items: center; background-color: var(--bg-surface-alt);">
+      <button id="btn-reset-filters" class="btn btn-outline btn-sm">RESET ALL</button>
+      <button id="btn-apply-filters" class="btn btn-primary btn-sm">APPLY FILTERS</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Core JS Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/properties.js"></script>
+</body>
+
+</html>

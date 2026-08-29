@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAVEN Journal — Architectural Perspectives & Culture</title>
+  <meta name="description"
+    content="Perspectives on modern architecture, quiet luxury interiors, and neighborhood culture across Islamabad, Lahore, and Karachi.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body id="journal-page">
+
+  <!-- Site Header -->
+  <header id="site-header"></header>
+
+  <main class="section" style="padding-top: 3.5rem;">
+    <div class="container">
+
+      <!-- JOURNAL EDITORIAL HEADER -->
+      <div
+        style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 4rem; border-bottom: 1px solid var(--border-color); padding-bottom: 2rem; flex-wrap: wrap; gap: 1.5rem;">
+        <div>
+          <span class="eyebrow">ISSUE 04 • AUTUMN 2026</span>
+          <h1 style="font-size: clamp(3rem, 6.5vw, 5.5rem); line-height: 1; margin-top: 0.2rem;">HAVEN Journal</h1>
+        </div>
+
+        <p style="font-size: 1.1rem; color: var(--text-muted); max-width: 520px; margin: 0;">
+          Perspectives on modern architecture, quiet luxury interiors, structural craftsmanship, and neighborhood
+          culture across Pakistan.
+        </p>
+      </div>
+
+      <!-- ASYMMETRICAL LEAD COVER FEATURE -->
+      <div id="journal-cover-feature" class="reveal-on-scroll" style="margin-bottom: 5rem;">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- CATEGORY NAVIGATION TABS -->
+      <div
+        style="display: flex; items-center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1.5rem;">
+        <div class="specialty-nav-bar" style="border: none; padding: 0; margin: 0;">
+          <button class="specialty-tab-btn active journal-cat-btn" data-category="all">ALL ESSAYS</button>
+          <button class="specialty-tab-btn journal-cat-btn" data-category="Architecture">ARCHITECTURE</button>
+          <button class="specialty-tab-btn journal-cat-btn" data-category="Market Advisory">MARKET ADVISORY</button>
+          <button class="specialty-tab-btn journal-cat-btn" data-category="Design Culture">DESIGN CULTURE</button>
+          <button class="specialty-tab-btn journal-cat-btn" data-category="Interiors">INTERIORS</button>
+          <button class="specialty-tab-btn journal-cat-btn" data-category="Heritage">HERITAGE</button>
+        </div>
+
+        <div
+          style="font-size: 0.78rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted);"
+          id="journal-count-badge">
+          6 ESSAYS PUBLISHED
+        </div>
+      </div>
+
+      <!-- EDITORIAL ESSAYS GRID -->
+      <div class="journal-grid" id="journal-articles-grid">
+        <!-- Dynamically rendered via JS -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ARTICLE READER MODAL OVERLAY -->
+  <div id="article-reader-backdrop" class="search-modal-backdrop"
+    style="align-items: flex-start; padding: 3rem 1rem; overflow-y: auto;">
+    <div class="search-modal-card" style="max-width: 900px; padding: 4rem; position: relative;">
+      <button id="close-article-reader" class="action-icon-btn" style="position: absolute; top: 30px; right: 30px;"><i
+          data-lucide="x"></i></button>
+
+      <div id="article-reader-content">
+        <!-- Populated dynamically when user clicks an essay -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Site Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Core JS Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.HavenComponents.renderHeader('journal');
+      window.HavenComponents.renderFooter();
+
+      let activeCategory = 'all';
+      const articles = window.HAVEN_JOURNAL || [];
+
+      // Render Cover Story Spotlight (First Article)
+      const coverContainer = document.getElementById('journal-cover-feature');
+      if (coverContainer && articles[0]) {
+        const lead = articles[0];
+        coverContainer.innerHTML = `
+          <div style="display: grid; grid-template-columns: 1.3fr 1fr; gap: 4.5rem; align-items: center; background-color: var(--bg-surface); border: 1px solid var(--border-color); padding: 3.5rem;">
+            <div style="aspect-ratio: 16 / 10; overflow: hidden; background-color: var(--bg-surface-alt);">
+              <img src="${lead.image}" alt="${lead.title}" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+              <span class="eyebrow">${lead.category} • ${lead.readTime}</span>
+              <h2 style="font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1.08;">${lead.title}</h2>
+              <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7;">
+                ${lead.excerpt}
+              </p>
+
+              <div style="display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border-light); padding-top: 1.25rem; margin-top: 0.5rem;">
+                <div>
+                  <strong style="display: block; font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">BY ${lead.author.toUpperCase()}</strong>
+                  <span style="font-size: 0.78rem; color: var(--text-muted);">${lead.authorRole}</span>
+                </div>
+
+                <button class="btn btn-primary btn-sm btn-read-essay" data-id="${lead.id}">
+                  READ ESSAY →
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // Bind Category Filter Tabs
+      document.querySelectorAll('.journal-cat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.journal-cat-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          activeCategory = btn.getAttribute('data-category');
+          renderJournalGrid();
+        });
+      });
+
+      function renderJournalGrid() {
+        const gridContainer = document.getElementById('journal-articles-grid');
+        const countBadge = document.getElementById('journal-count-badge');
+
+        let filtered = articles;
+        if (activeCategory !== 'all') {
+          filtered = articles.filter(a => a.category.toLowerCase() === activeCategory.toLowerCase());
+        }
+
+        if (countBadge) {
+          countBadge.textContent = `${filtered.length} ${filtered.length === 1 ? 'ESSAY' : 'ESSAYS'} PUBLISHED`;
+        }
+
+        if (!gridContainer) return;
+
+        if (filtered.length === 0) {
+          gridContainer.innerHTML = `
+            <div class="empty-state" style="grid-column: 1 / -1;">
+              <h3 class="empty-state-title">No Essays Found</h3>
+              <p class="empty-state-text">Select another editorial category above.</p>
+            </div>
+          `;
+          return;
+        }
+
+        gridContainer.innerHTML = filtered.map(art => `
+          <article class="journal-card revealed" style="background-color: var(--bg-surface); border: 1px solid var(--border-color); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between;">
+            <div>
+              <div class="journal-card-img" style="aspect-ratio: 16 / 10; overflow: hidden; margin-bottom: 1.25rem;">
+                <img src="${art.image}" alt="${art.title}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
+              </div>
+              <span class="eyebrow" style="font-size: 0.7rem; color: var(--text-muted);">${art.category} • ${art.readTime}</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.2; margin-top: 0.2rem; margin-bottom: 0.75rem;">
+                <a href="#" class="btn-read-essay" data-id="${art.id}">${art.title}</a>
+              </h3>
+              <p style="font-size: 0.925rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem;">${art.excerpt}</p>
+            </div>
+
+            <div style="border-top: 1px solid var(--border-light); padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-muted);">BY ${art.author}</span>
+              <button class="btn btn-outline btn-sm btn-read-essay" data-id="${art.id}">READ →</button>
+            </div>
+          </article>
+        `).join('');
+
+        // Bind Read Essay triggers
+        document.querySelectorAll('.btn-read-essay').forEach(b => {
+          b.addEventListener('click', (e) => {
+            e.preventDefault();
+            const id = b.getAttribute('data-id');
+            openArticleReader(id);
+          });
+        });
+
+        if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+      }
+
+      function openArticleReader(articleId) {
+        const article = articles.find(a => a.id === articleId) || articles[0];
+        const backdrop = document.getElementById('article-reader-backdrop');
+        const contentEl = document.getElementById('article-reader-content');
+
+        if (!backdrop || !contentEl || !article) return;
+
+        contentEl.innerHTML = `
+          <div style="margin-bottom: 2.5rem;">
+            <span class="eyebrow">${article.category.toUpperCase()} • ${article.readTime} • ${article.date}</span>
+            <h1 style="font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.05; margin-top: 0.5rem; margin-bottom: 1rem;">${article.title}</h1>
+            
+            <div style="display: flex; align-items: center; gap: 1rem; border-bottom: 1px solid var(--border-color); padding-bottom: 1.5rem;">
+              <div>
+                <strong style="display: block; font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em;">BY ${article.author.toUpperCase()}</strong>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">${article.authorRole}</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="aspect-ratio: 16 / 9; overflow: hidden; margin-bottom: 3rem; background-color: var(--bg-surface-alt);">
+            <img src="${article.image}" alt="${article.title}" style="width: 100%; height: 100%; object-fit: cover;">
+          </div>
+
+          <div style="font-size: 1.15rem; line-height: 1.9; color: var(--text-primary); max-width: 760px; margin: 0 auto;">
+            ${article.bodyHtml || `<p class="journal-lead">${article.excerpt}</p><p>Architecture reflects the soul of a community. Through spatial flow, natural light, and authentic materiality, homes become sanctuary spaces that endure for generations.</p>`}
+          </div>
+
+          <div style="margin-top: 4rem; border-top: 1px solid var(--border-color); padding-top: 2rem; text-align: center;">
+            <span class="eyebrow">PUBLISHED IN HAVEN JOURNAL</span>
+            <div style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; margin-top: 0.5rem;">"Homes with character. Spaces with a story."</div>
+          </div>
+        `;
+
+        backdrop.classList.add('active');
+        if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+      }
+
+      document.getElementById('close-article-reader').addEventListener('click', () => {
+        document.getElementById('article-reader-backdrop').classList.remove('active');
+      });
+
+      renderJournalGrid();
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,255 @@
+/* ==========================================================================
+   HAVEN — Luxury Architectural Editorial & Marketplace Design System
+   Visual Principle: Photography + Typography + Generous Whitespace
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Restrained Editorial Color System - Light Theme */
+  --bg-primary: #F4F2ED;
+  /* Warm Architectural Neutral */
+  --bg-surface: #FFFFFF;
+  --bg-surface-alt: #EBE8E1;
+  --bg-overlay: rgba(23, 23, 23, 0.55);
+
+  --text-primary: #171717;
+  /* Deep Charcoal */
+  --text-secondary: #4A4843;
+  --text-muted: #66635D;
+  /* Muted Muted Earth */
+  --text-inverse: #FFFFFF;
+
+  --border-color: #D9D5CD;
+  /* Hairline Subtle Border */
+  --border-light: #E5E1D8;
+  --border-dark: #171717;
+
+  --accent-color: #46584B;
+  /* Restrained Deep Muted Sage */
+  --accent-hover: #354339;
+  --accent-light: #E7ECE8;
+  --accent-gold: #C5A059;
+  /* Muted Gold Accent */
+
+  --danger-color: #9E3A3A;
+  --success-color: #3B6B52;
+
+  /* Typography System */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Restrained Elevation - Minimal Shadow */
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.08);
+
+  /* Layout & Spacing System */
+  --container-max: 1400px;
+  --container-narrow: 920px;
+  --header-height: 78px;
+  --header-height-scrolled: 64px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 300ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 500ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Dark Editorial Theme */
+[data-theme="dark"] {
+  --bg-primary: #171715;
+  --bg-surface: #24231F;
+  --bg-surface-alt: #2D2C28;
+  --bg-overlay: rgba(0, 0, 0, 0.75);
+
+  --text-primary: #F1EEE8;
+  --text-secondary: #C4C0B7;
+  --text-muted: #96938C;
+  --text-inverse: #171715;
+
+  --border-color: #363430;
+  --border-light: #2A2925;
+  --border-dark: #F1EEE8;
+
+  --accent-color: #5C7363;
+  --accent-hover: #718D7A;
+  --accent-light: #242C26;
+  --accent-gold: #D6B26A;
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
+}
+
+/* CSS Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  font-weight: 400;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+/* Typography Rules */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.12;
+  color: var(--text-primary);
+  letter-spacing: -0.015em;
+}
+
+h1 {
+  font-size: clamp(2.8rem, 6vw, 5.25rem);
+}
+
+h2 {
+  font-size: clamp(2.2rem, 4vw, 3.6rem);
+}
+
+h3 {
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+}
+
+h4 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1.025rem;
+  line-height: 1.75;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: inherit;
+  background: none;
+  border: none;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Price Typography Utility Class (Crisp Tabular Sans-Serif) */
+.price-text {
+  font-family: var(--font-sans) !important;
+  font-weight: 700 !important;
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: -0.02em !important;
+  color: var(--text-primary) !important;
+}
+
+/* Container & Section Layout Grid */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2.5rem;
+  padding-right: 2.5rem;
+}
+
+.container-narrow {
+  width: 100%;
+  max-width: var(--container-narrow);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 2rem;
+  padding-right: 2rem;
+}
+
+.section {
+  padding-top: 6rem;
+  padding-bottom: 6rem;
+}
+
+.section-header {
+  margin-bottom: 3.5rem;
+}
+
+.section-header.between {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1.75rem;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+/* Scroll Reveal Observer Animation */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms cubic-bezier(0.16, 1, 0.3, 1), transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Hairline Dividers */
+.hairline-divider {
+  width: 100%;
+  height: 1px;
+  background-color: var(--border-color);
+  border: none;
+  margin: 3.5rem 0;
+}

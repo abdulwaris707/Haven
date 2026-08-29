@@ -1,0 +1,378 @@
+/**
+ * HAVEN — Redesigned UI Components & Template Renderers
+ * Editorial Identity: Cormorant Garamond Serif Logo Wordmark, 48px Header Padding, BUY/RENT/SELL Intent Routing
+ */
+
+window.HavenComponents = (function () {
+  'use strict';
+
+  function renderHeader(activePage = 'home') {
+    const favCount = window.HavenStorage ? window.HavenStorage.getFavorites().length : 0;
+    const headerEl = document.getElementById('site-header');
+    if (!headerEl) return;
+
+    headerEl.className = 'site-header';
+    headerEl.innerHTML = `
+      <div class="header-inner">
+        <a href="index.html" class="brand-logo" title="HAVEN Editorial Marketplace">
+          HAVEN
+        </a>
+
+        <nav class="nav-desktop">
+          <a href="properties.html?type=buy" class="nav-link ${activePage === 'buy' ? 'active' : ''}">BUY</a>
+          <a href="properties.html?type=rent" class="nav-link ${activePage === 'rent' ? 'active' : ''}">RENT</a>
+          <a href="sell.html" class="nav-link ${activePage === 'sell' ? 'active' : ''}">SELL</a>
+          <a href="agents.html" class="nav-link ${activePage === 'agents' ? 'active' : ''}">AGENTS</a>
+          <a href="journal.html" class="nav-link ${activePage === 'journal' ? 'active' : ''}">JOURNAL</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="header-action-text" id="header-search-trigger" title="Search HAVEN">
+            <i data-lucide="search" style="width: 16px; height: 16px;"></i> SEARCH
+          </button>
+          
+          <a href="saved.html" class="header-action-text" title="Saved Collection" style="position: relative;">
+            SAVED
+            <span class="badge-count" id="header-fav-count" style="${favCount > 0 ? '' : 'display: none;'}">${favCount}</span>
+          </a>
+
+          <a href="account.html" class="header-action-text" title="Account">
+            ACCOUNT
+          </a>
+
+          <button id="header-theme-toggle" class="action-icon-btn" title="Toggle Theme" style="width: 32px; height: 32px;">
+            <i data-lucide="${(window.HavenStorage && window.HavenStorage.getTheme() === 'dark') ? 'sun' : 'moon'}" style="width: 16px; height: 16px;"></i>
+          </button>
+
+          <button class="mobile-nav-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
+            <i data-lucide="menu"></i>
+          </button>
+        </div>
+      </div>
+    `;
+
+    // Render Mobile Menu Drawer (Numbered Editorial Navigation)
+    let mobileMenu = document.getElementById('mobile-menu-drawer');
+    if (!mobileMenu) {
+      mobileMenu = document.createElement('div');
+      mobileMenu.id = 'mobile-menu-drawer';
+      mobileMenu.className = 'mobile-menu';
+      document.body.appendChild(mobileMenu);
+    }
+
+    mobileMenu.innerHTML = `
+      <div class="mobile-menu-header">
+        <a href="index.html" class="brand-logo">HAVEN</a>
+        <button id="mobile-menu-close" class="action-icon-btn"><i data-lucide="x"></i></button>
+      </div>
+
+      <div class="mobile-menu-links">
+        <div class="mobile-menu-item">
+          <span class="mobile-menu-num">01</span>
+          <a href="properties.html?type=buy" class="nav-link">BUY</a>
+        </div>
+        <div class="mobile-menu-item">
+          <span class="mobile-menu-num">02</span>
+          <a href="properties.html?type=rent" class="nav-link">RENT</a>
+        </div>
+        <div class="mobile-menu-item">
+          <span class="mobile-menu-num">03</span>
+          <a href="sell.html" class="nav-link">SELL</a>
+        </div>
+        <div class="mobile-menu-item">
+          <span class="mobile-menu-num">04</span>
+          <a href="agents.html" class="nav-link">AGENTS</a>
+        </div>
+        <div class="mobile-menu-item">
+          <span class="mobile-menu-num">05</span>
+          <a href="journal.html" class="nav-link">JOURNAL</a>
+        </div>
+      </div>
+
+      <div style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
+        <a href="saved.html" style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">SAVED COLLECTION (${favCount})</a>
+        <a href="account.html" style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">ACCOUNT PREFERENCES</a>
+      </div>
+    `;
+
+    // Header scroll shrink effect
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        headerEl.classList.add('scrolled');
+      } else {
+        headerEl.classList.remove('scrolled');
+      }
+    });
+
+    // Mobile nav toggle events
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('mobile-menu-close');
+    if (menuBtn && closeBtn) {
+      menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
+      closeBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    }
+
+    // Bind theme toggle
+    const themeBtn = document.getElementById('header-theme-toggle');
+    if (themeBtn && window.HavenStorage) {
+      themeBtn.addEventListener('click', () => {
+        const current = window.HavenStorage.getTheme();
+        const next = current === 'dark' ? 'light' : 'dark';
+        window.HavenStorage.setTheme(next);
+        const icon = themeBtn.querySelector('i');
+        if (icon) icon.setAttribute('data-lucide', next === 'dark' ? 'sun' : 'moon');
+        if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+        if (window.HavenUtils) window.HavenUtils.createToast(`Theme updated to ${next}`, 'info');
+      });
+    }
+
+    // Bind Search Trigger to open Expanded Search Modal
+    const searchTrigger = document.getElementById('header-search-trigger');
+    if (searchTrigger) {
+      searchTrigger.addEventListener('click', () => openSearchModal());
+    }
+
+    if (window.lucide) {
+      window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+    }
+  }
+
+  function renderFooter() {
+    const footerEl = document.getElementById('site-footer');
+    if (!footerEl) return;
+
+    footerEl.className = 'site-footer';
+    footerEl.innerHTML = `
+      <div class="container">
+        <div class="footer-grid">
+          <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="index.html" class="brand-logo">HAVEN</a>
+            <p style="font-size: 0.9rem; max-width: 320px; color: var(--text-muted);">
+              A curated property marketplace and architectural publication connecting buyers with remarkable spaces across Pakistan.
+            </p>
+            <span class="eyebrow" style="margin-top: 0.5rem; color: var(--text-primary);">"Homes with character. Spaces with a story."</span>
+          </div>
+
+          <div class="footer-col">
+            <h5>BUY</h5>
+            <div class="footer-links">
+              <a href="properties.html?type=buy&category=Villa">Luxury Villas</a>
+              <a href="properties.html?type=buy&category=House">Architectural Houses</a>
+              <a href="properties.html?type=buy&category=Penthouse">Rooftop Penthouses</a>
+              <a href="properties.html?type=buy&category=Plot">Prime Land</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h5>RENT</h5>
+            <div class="footer-links">
+              <a href="properties.html?type=rent&category=Apartment">Lofts & Studios</a>
+              <a href="properties.html?type=rent&category=House">Executive Residences</a>
+              <a href="properties.html?type=rent&category=Commercial">Commercial Spaces</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h5>SELL & ADVISORY</h5>
+            <div class="footer-links">
+              <a href="sell.html">Sell With HAVEN</a>
+              <a href="agents.html">Licensed Advisors</a>
+              <a href="journal.html">HAVEN Journal</a>
+              <a href="properties.html?city=Islamabad">Islamabad Portfolio</a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h5>ACCOUNT</h5>
+            <div class="footer-links">
+              <a href="saved.html">Saved Collection</a>
+              <a href="inquiries.html">Viewing Requests</a>
+              <a href="account.html">Preferences</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>&copy; 2026 HAVEN Real Estate Marketplace. All rights reserved.</div>
+          <div style="display: flex; gap: 1.5rem; font-size: 0.8rem;">
+            <span>Photography + Typography + Space</span>
+          </div>
+        </div>
+      </div>
+    `;
+
+    if (window.lucide) {
+      window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+    }
+  }
+
+  function renderPropertyCard(property, options = {}) {
+    const isFav = window.HavenStorage ? window.HavenStorage.isFavorite(property.id) : false;
+    const isCompared = window.HavenStorage ? window.HavenStorage.getComparison().includes(String(property.id)) : false;
+    const mainImg = property.images && property.images[0] ? property.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80';
+    const titleEsc = window.HavenUtils ? window.HavenUtils.escapeHTML(property.title) : property.title;
+    const priceFormatted = property.priceDisplay || (window.HavenUtils ? window.HavenUtils.formatCurrency(property.price, property.listingType) : property.price);
+    const sqftFormatted = window.HavenUtils ? window.HavenUtils.formatNumber(property.squareFeet) : property.squareFeet;
+
+    return `
+      <article class="property-card ${options.large ? 'card-large' : ''}" data-id="${property.id}">
+        <div class="card-image-wrap">
+          <img src="${mainImg}" alt="${titleEsc}" loading="lazy">
+          <div class="card-badge-container">
+            <span class="badge badge-outline" style="background: rgba(244,242,237,0.9); font-size: 0.7rem;">${property.listingType}</span>
+          </div>
+
+          <button class="card-fav-btn ${isFav ? 'active' : ''}" data-fav-id="${property.id}" aria-label="Save property">
+            <i data-lucide="heart"></i>
+          </button>
+        </div>
+
+        <div class="card-content">
+          <div class="card-meta-top">
+            <span>${property.type} • ${property.city}</span>
+            <button class="btn-compare-toggle" data-compare-id="${property.id}" style="font-size: 0.72rem; color: ${isCompared ? 'var(--text-primary)' : 'var(--text-muted)'}; background: none; border: none; cursor: pointer; font-weight: 600;">
+              ${isCompared ? '✓ COMPARED' : '+ COMPARE'}
+            </button>
+          </div>
+
+          <h3 class="card-title">
+            <a href="property.html?id=${property.id}">${titleEsc}</a>
+          </h3>
+
+          <div class="card-location">${property.location}</div>
+
+          <div class="card-price-display price-text">
+            ${priceFormatted}
+          </div>
+
+          <div class="card-specs-line">
+            ${property.bedrooms > 0 ? `<span>${property.bedrooms} BEDS</span>` : ''}
+            ${property.bathrooms > 0 ? `<span>${property.bathrooms} BATHS</span>` : ''}
+            <span>${sqftFormatted} SQ FT</span>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
+  function openSearchModal() {
+    let backdrop = document.getElementById('search-modal-backdrop');
+    if (!backdrop) {
+      backdrop = document.createElement('div');
+      backdrop.id = 'search-modal-backdrop';
+      backdrop.className = 'search-modal-backdrop';
+      document.body.appendChild(backdrop);
+    }
+
+    backdrop.innerHTML = `
+      <div class="search-modal-card">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+          <span class="eyebrow">SEARCH HAVEN PORTFOLIO</span>
+          <button id="close-search-modal" class="action-icon-btn"><i data-lucide="x"></i></button>
+        </div>
+
+        <h2 style="font-family: var(--font-serif); font-size: 2.2rem; margin-bottom: 2rem;">What are you looking for?</h2>
+
+        <form id="modal-search-form" style="display: flex; flex-direction: column; gap: 1.75rem;">
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <div class="intent-segment-switcher">
+              <button type="button" class="intent-tab-btn active modal-tab-btn" data-intent="buy">BUY</button>
+              <button type="button" class="intent-tab-btn modal-tab-btn" data-intent="rent">RENT</button>
+              <button type="button" class="intent-tab-btn modal-tab-btn" data-intent="all">ALL</button>
+            </div>
+          </div>
+
+          <div class="form-group search-input-wrap">
+            <label class="form-label">City or Neighborhood</label>
+            <input type="text" id="modal-search-input" class="form-input" placeholder="e.g. Sector F-7 Islamabad or DHA Lahore..." autocomplete="off">
+            <div id="modal-suggestions-dropdown" class="search-suggestions"></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            <div class="form-group">
+              <label class="form-label">Property Category</label>
+              <select id="modal-category-select" class="form-select">
+                <option value="all">Any Category</option>
+                <option value="Villa">Villa</option>
+                <option value="House">House</option>
+                <option value="Apartment">Apartment</option>
+                <option value="Penthouse">Penthouse</option>
+                <option value="Townhouse">Townhouse</option>
+                <option value="Plot">Plot</option>
+                <option value="Commercial">Commercial</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Bedrooms</label>
+              <select id="modal-beds-select" class="form-select">
+                <option value="any">Any Bedrooms</option>
+                <option value="2">2+ Bedrooms</option>
+                <option value="3">3+ Bedrooms</option>
+                <option value="4">4+ Bedrooms</option>
+                <option value="5">5+ Bedrooms</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
+            <button type="submit" class="btn btn-primary btn-lg">SEARCH PROPERTIES →</button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+    setTimeout(() => backdrop.classList.add('active'), 10);
+
+    const inputEl = document.getElementById('modal-search-input');
+    const suggEl = document.getElementById('modal-suggestions-dropdown');
+    if (inputEl && suggEl && window.HavenSearch) {
+      window.HavenSearch.bindAutocomplete(inputEl, suggEl);
+    }
+
+    let selectedIntent = 'buy';
+    document.querySelectorAll('.modal-tab-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        document.querySelectorAll('.modal-tab-btn').forEach(btn => btn.classList.remove('active'));
+        b.classList.add('active');
+        selectedIntent = b.getAttribute('data-intent');
+      });
+    });
+
+    const closeModal = () => {
+      backdrop.classList.remove('active');
+      setTimeout(() => backdrop.remove(), 300);
+    };
+
+    document.getElementById('close-search-modal').addEventListener('click', closeModal);
+
+    document.getElementById('modal-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = inputEl.value;
+      const cat = document.getElementById('modal-category-select').value;
+      const beds = document.getElementById('modal-beds-select').value;
+
+      const params = new URLSearchParams();
+      if (selectedIntent !== 'all') params.set('type', selectedIntent);
+      if (q) params.set('search', q);
+      if (cat !== 'all') params.set('category', cat);
+      if (beds !== 'any') params.set('beds', beds);
+
+      closeModal();
+      window.location.href = `properties.html?${params.toString()}`;
+    });
+  }
+
+  function openSellerModal() {
+    window.location.href = 'sell.html';
+  }
+
+  return {
+    renderHeader,
+    renderFooter,
+    renderPropertyCard,
+    openSearchModal,
+    openSellerModal
+  };
+})();

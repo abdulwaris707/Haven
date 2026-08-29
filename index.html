@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HAVEN — Architecture & Property Marketplace</title>
+  <meta name="description"
+    content="A curated luxury property marketplace and architectural publication connecting discerning buyers with remarkable residences across Pakistan.">
+
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+  <!-- Site Header -->
+  <header id="site-header"></header>
+
+  <main>
+    <!-- EDITORIAL HERO SECTION -->
+    <section class="hero-editorial">
+      <div class="hero-editorial-bg">
+        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1920&q=80"
+          alt="HAVEN Architecture Residence">
+        <div class="hero-overlay-subtle"></div>
+      </div>
+
+      <div class="container hero-text-content">
+        <span class="eyebrow" style="color: rgba(255,255,255,0.85); letter-spacing: 0.24em;">PREMIUM REAL ESTATE</span>
+        <h1>DISCOVER YOUR HAVEN</h1>
+        <p>Homes with character. Spaces with a story.</p>
+      </div>
+
+      <!-- FLOATING CLEAN SEARCH TRIGGER -->
+      <div class="container" style="position: relative; z-index: 10; width: 100%;">
+        <div class="floating-search-trigger" id="main-search-trigger">
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <i data-lucide="search" style="width: 20px; height: 20px; color: var(--text-muted);"></i>
+            <div>
+              <strong style="display: block; font-size: 0.95rem; font-family: var(--font-serif);">WHAT ARE YOU LOOKING
+                FOR?</strong>
+              <span style="font-size: 0.8rem; color: var(--text-muted);">Search location, city, category, or
+                budget...</span>
+            </div>
+          </div>
+          <span class="btn btn-primary btn-sm">EXPLORE SEARCH →</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROPERTY 01 (LARGE EDITORIAL ASYMMETRICAL SHOWCASE) -->
+    <section class="featured-showcase-section">
+      <div class="container">
+        <div class="section-header between">
+          <div>
+            <span class="eyebrow">FEATURED / 01</span>
+            <h2>Architectural Highlight</h2>
+          </div>
+          <a href="properties.html" class="btn btn-outline">VIEW ALL HOMES →</a>
+        </div>
+
+        <div class="showcase-grid reveal-on-scroll" id="home-featured-showcase">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <hr class="hairline-divider container">
+
+    <!-- ASYMMETRICAL CURATED PROPERTY COLLECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">CURATED PORTFOLIO</span>
+          <h2>Properties Worth Discovering</h2>
+        </div>
+
+        <div class="asymmetrical-properties-grid" id="home-collection-grid">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPLORE BY LOCATION (EDITORIAL CARDS) -->
+    <section class="section"
+      style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">REGIONAL PORTFOLIOS</span>
+          <h2>Explore by City</h2>
+        </div>
+
+        <div class="locations-editorial-grid">
+          <a href="properties.html?city=Islamabad" class="location-editorial-card reveal-on-scroll">
+            <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80"
+              alt="Islamabad">
+            <div class="location-editorial-overlay"></div>
+            <div class="location-editorial-content">
+              <span class="eyebrow" style="color: rgba(255,255,255,0.85);">CAPITAL TERRITORY</span>
+              <h3 style="color: #FFFFFF; font-size: 2.2rem; margin-bottom: 0.2rem;">Islamabad</h3>
+              <div style="font-size: 0.8rem; color: rgba(255,255,255,0.8);">F-6, F-7, E-7 & Margalla Foothills</div>
+            </div>
+          </a>
+
+          <a href="properties.html?city=Lahore" class="location-editorial-card reveal-on-scroll">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80"
+              alt="Lahore">
+            <div class="location-editorial-overlay"></div>
+            <div class="location-editorial-content">
+              <span class="eyebrow" style="color: rgba(255,255,255,0.85);">CULTURAL HUB</span>
+              <h3 style="color: #FFFFFF; font-size: 2.2rem; margin-bottom: 0.2rem;">Lahore</h3>
+              <div style="font-size: 0.8rem; color: rgba(255,255,255,0.8);">DHA Phase 6, Cantt & Gulberg</div>
+            </div>
+          </a>
+
+          <a href="properties.html?city=Karachi" class="location-editorial-card reveal-on-scroll">
+            <img src="https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80"
+              alt="Karachi">
+            <div class="location-editorial-overlay"></div>
+            <div class="location-editorial-content">
+              <span class="eyebrow" style="color: rgba(255,255,255,0.85);">ARABIAN SEA COAST</span>
+              <h3 style="color: #FFFFFF; font-size: 2.2rem; margin-bottom: 0.2rem;">Karachi</h3>
+              <div style="font-size: 0.8rem; color: rgba(255,255,255,0.8);">Emaar Oceanfront & Clifton</div>
+            </div>
+          </a>
+
+          <a href="properties.html?city=Peshawar" class="location-editorial-card reveal-on-scroll">
+            <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80"
+              alt="Peshawar">
+            <div class="location-editorial-overlay"></div>
+            <div class="location-editorial-content">
+              <span class="eyebrow" style="color: rgba(255,255,255,0.85);">NORTHERN VALLEYS</span>
+              <h3 style="color: #FFFFFF; font-size: 2.2rem; margin-bottom: 0.2rem;">Peshawar</h3>
+              <div style="font-size: 0.8rem; color: rgba(255,255,255,0.8);">Hayatabad & University Town</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ARCHITECTURE / LIFESTYLE STORY -->
+    <section class="section">
+      <div class="container lifestyle-story-section reveal-on-scroll">
+        <div style="aspect-ratio: 4/3; overflow: hidden; background-color: var(--bg-surface-alt);">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80"
+            alt="HAVEN Lifestyle Architecture" style="width: 100%; height: 100%; object-fit: cover;">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+          <span class="eyebrow">DESIGN & LIFESTYLE</span>
+          <h2 style="font-size: clamp(2.2rem, 4vw, 3.6rem); line-height: 1.05;">Architecture designed for tranquility.
+          </h2>
+          <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-secondary);">
+            Every HAVEN property is selected based on light, structural clarity, material integrity, and neighborhood
+            harmony. Whether seeking a secluded hillside estate in Sector F-6 or an oceanfront duplex in Karachi, we
+            connect discerning buyers with spaces that inspire daily living.
+          </p>
+          <div>
+            <a href="properties.html" class="btn btn-primary">VIEW CURATED COLLECTION</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED AGENTS SECTION -->
+    <section class="section"
+      style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header between">
+          <div>
+            <span class="eyebrow">EXPERT ADVISORS</span>
+            <h2>Licensed Advisors</h2>
+          </div>
+          <a href="agents.html" class="btn btn-outline">MEET ALL ADVISORS →</a>
+        </div>
+
+        <div class="agents-grid" id="home-agents-grid">
+          <!-- Dynamically rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- HAVEN JOURNAL SECTION -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header between">
+          <div>
+            <span class="eyebrow">ARCHITECTURAL JOURNAL</span>
+            <h2>Reading & Insights</h2>
+          </div>
+          <a href="journal.html" class="btn btn-outline">READ HAVEN JOURNAL →</a>
+        </div>
+
+        <div class="journal-grid" id="home-journal-grid">
+          <!-- Dynamically rendered via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SELL WITH HAVEN (NUMBERED STEPS 01, 02, 03, 04) -->
+    <section class="section" style="background-color: var(--bg-surface); border-top: 1px solid var(--border-color);">
+      <div class="container">
+        <div class="section-header between">
+          <div>
+            <span class="eyebrow">SELL WITH HAVEN</span>
+            <h2 style="font-size: clamp(2.4rem, 4.5vw, 4rem);">Your property deserves the right story.</h2>
+          </div>
+          <button class="btn btn-primary btn-lg" id="home-seller-cta-btn">LIST YOUR PROPERTY →</button>
+        </div>
+
+        <div class="seller-steps-grid">
+          <div class="seller-step-item">
+            <div class="seller-step-num">01</div>
+            <h4 style="font-family: var(--font-sans); font-size: 1rem; font-weight: 700; text-transform: uppercase;">
+              Valuation</h4>
+            <p style="font-size: 0.9rem;">Comprehensive architectural assessment and precise market valuation analysis.
+            </p>
+          </div>
+
+          <div class="seller-step-item">
+            <div class="seller-step-num">02</div>
+            <h4 style="font-family: var(--font-sans); font-size: 1rem; font-weight: 700; text-transform: uppercase;">
+              Marketing</h4>
+            <p style="font-size: 0.9rem;">High-resolution editorial photography, architectural storytelling, and
+              targeted placement.</p>
+          </div>
+
+          <div class="seller-step-item">
+            <div class="seller-step-num">03</div>
+            <h4 style="font-family: var(--font-sans); font-size: 1rem; font-weight: 700; text-transform: uppercase;">
+              Qualified Buyers</h4>
+            <p style="font-size: 0.9rem;">Direct access to vetted high-net-worth investors and genuine luxury
+              homebuyers.</p>
+          </div>
+
+          <div class="seller-step-item">
+            <div class="seller-step-num">04</div>
+            <h4 style="font-family: var(--font-sans); font-size: 1rem; font-weight: 700; text-transform: uppercase;">
+              Closing</h4>
+            <p style="font-size: 0.9rem;">Transparent title verification, contract advisory, and seamless settlement
+              assistance.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer id="site-footer"></footer>
+
+  <!-- Core JavaScript Modules -->
+  <script src="js/data.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/favorites.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Render Header & Footer
+      window.HavenComponents.renderHeader('home');
+      window.HavenComponents.renderFooter();
+
+      // 2. Bind Main Floating Search Trigger -> Open Search Modal
+      const searchTrigger = document.getElementById('main-search-trigger');
+      if (searchTrigger) {
+        searchTrigger.addEventListener('click', () => {
+          window.HavenComponents.openSearchModal();
+        });
+      }
+
+      // 3. Render Featured Property 01 (Large Asymmetrical Showcase)
+      const showcaseContainer = document.getElementById('home-featured-showcase');
+      if (showcaseContainer && window.HAVEN_PROPERTIES) {
+        const topProp = window.HAVEN_PROPERTIES.find(p => p.id === 'prop-101') || window.HAVEN_PROPERTIES[0];
+        showcaseContainer.innerHTML = `
+          <div class="showcase-img-wrap">
+            <img src="${topProp.images[0]}" alt="${topProp.title}">
+          </div>
+
+          <div class="showcase-info">
+            <span class="eyebrow">${topProp.city} • ${topProp.type}</span>
+            <h2>${topProp.title}</h2>
+            <div style="font-size: 1.15rem; color: var(--text-muted);">${topProp.location}</div>
+            
+            <div class="showcase-price price-text">
+              ${topProp.priceDisplay || window.HavenUtils.formatCurrency(topProp.price, topProp.listingType)}
+            </div>
+
+            <div style="display: flex; gap: 1.5rem; font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.1em; color: var(--text-secondary); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); padding: 1rem 0;">
+              <span>${topProp.bedrooms} BEDS</span>
+              <span>${topProp.bathrooms} BATHS</span>
+              <span>${window.HavenUtils.formatNumber(topProp.squareFeet)} SQ FT</span>
+            </div>
+
+            <div style="margin-top: 1rem;">
+              <a href="property.html?id=${topProp.id}" class="btn btn-primary btn-lg">VIEW PROPERTY →</a>
+            </div>
+          </div>
+        `;
+      }
+
+      // 4. Render Asymmetrical Collection Grid
+      const collectionGrid = document.getElementById('home-collection-grid');
+      if (collectionGrid && window.HAVEN_PROPERTIES) {
+        const props = window.HAVEN_PROPERTIES.slice(1, 6);
+        collectionGrid.innerHTML = props.map((p, idx) =>
+          window.HavenComponents.renderPropertyCard(p, { large: idx === 0 })
+        ).join('');
+      }
+
+      // 5. Render 3 Featured Agents
+      const agentsGrid = document.getElementById('home-agents-grid');
+      if (agentsGrid && window.HAVEN_AGENTS) {
+        const topAgents = window.HAVEN_AGENTS.slice(0, 3);
+        agentsGrid.innerHTML = topAgents.map(agent => `
+          <article class="agent-editorial-card">
+            <a href="agent.html?id=${agent.id}" class="agent-portrait-wrap">
+              <img src="${agent.photo}" alt="${agent.name}">
+              <div class="agent-portrait-overlay">
+                <span style="font-size: 0.8rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">VIEW PROFILE →</span>
+              </div>
+            </a>
+            <div class="agent-editorial-info">
+              <h3 class="agent-editorial-name"><a href="agent.html?id=${agent.id}">${agent.name}</a></h3>
+              <div class="agent-editorial-title">${agent.title}</div>
+              <div class="agent-editorial-city">${agent.city} • ${agent.propertiesCount} Active Listings</div>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 6. Render Journal Articles Grid
+      const journalGrid = document.getElementById('home-journal-grid');
+      if (journalGrid && window.HAVEN_JOURNAL) {
+        const articles = window.HAVEN_JOURNAL.slice(0, 3);
+        journalGrid.innerHTML = articles.map(art => `
+          <article class="journal-card">
+            <div class="journal-card-img">
+              <img src="${art.image}" alt="${art.title}">
+            </div>
+            <div>
+              <span class="eyebrow" style="font-size: 0.7rem; color: var(--text-muted);">${art.category} • ${art.readTime}</span>
+              <h3 style="font-family: var(--font-serif); font-size: 1.5rem; line-height: 1.25; margin-top: 0.2rem; margin-bottom: 0.5rem;">
+                <a href="journal.html">${art.title}</a>
+              </h3>
+              <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.6;">${art.excerpt}</p>
+            </div>
+          </article>
+        `).join('');
+      }
+
+      // 7. Seller CTA Button
+      const sellerCtaBtn = document.getElementById('home-seller-cta-btn');
+      if (sellerCtaBtn) {
+        sellerCtaBtn.addEventListener('click', () => {
+          window.HavenComponents.openSellerModal();
+        });
+      }
+
+      if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+    });
+  </script>
+</body>
+
+</html>
