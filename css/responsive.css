@@ -63,6 +63,12 @@
     gap: 2.5rem;
   }
 
+  .agents-grid,
+  .agent-editorial-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
   .journal-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -166,15 +172,17 @@
     grid-template-columns: 1fr;
   }
 
+  .agents-grid,
+  .agent-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
   .journal-grid {
     grid-template-columns: 1fr;
   }
 
   .seller-steps-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .agent-editorial-grid {
     grid-template-columns: 1fr;
   }
 

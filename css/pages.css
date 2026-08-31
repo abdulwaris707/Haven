@@ -307,6 +307,7 @@
   overflow: hidden;
   background-color: var(--bg-surface-alt);
   margin-bottom: 1.25rem;
+  display: block;
 }
 
 .agent-portrait-wrap img {
@@ -344,13 +345,13 @@
 
 .agent-editorial-name {
   font-family: var(--font-serif);
-  font-size: 1.75rem;
+  font-size: 1.6rem;
   font-weight: 500;
   line-height: 1.15;
 }
 
 .agent-editorial-title {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -363,10 +364,12 @@
   margin-top: 0.1rem;
 }
 
+/* Homepage and Directory Agents Grid */
+.agents-grid,
 .agent-editorial-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(2rem, 3.5vw, 3.5rem) clamp(1.5rem, 2.5vw, 2.5rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
 /* Individual Agent Profile Page */
@@ -492,6 +495,24 @@
 
 .journal-card {
   width: 100%;
+}
+
+.journal-card-img {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  background-color: var(--bg-surface-alt);
+}
+
+.journal-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.journal-card:hover .journal-card-img img {
+  transform: scale(1.03);
 }
 
 /* Footer Editorial */
