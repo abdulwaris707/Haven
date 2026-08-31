@@ -1,6 +1,6 @@
 /**
  * HAVEN — Redesigned UI Components & Template Renderers
- * Editorial Identity: Cormorant Garamond Serif Logo Wordmark, 48px Header Padding, BUY/RENT/SELL Intent Routing
+ * Editorial Identity: Cormorant Garamond Serif Logo Wordmark, Fluid Header, Accessible Mobile Drawer
  */
 
 window.HavenComponents = (function () {
@@ -18,7 +18,7 @@ window.HavenComponents = (function () {
           HAVEN
         </a>
 
-        <nav class="nav-desktop">
+        <nav class="nav-desktop" aria-label="Main Navigation">
           <a href="properties.html?type=buy" class="nav-link ${activePage === 'buy' ? 'active' : ''}">BUY</a>
           <a href="properties.html?type=rent" class="nav-link ${activePage === 'rent' ? 'active' : ''}">RENT</a>
           <a href="sell.html" class="nav-link ${activePage === 'sell' ? 'active' : ''}">SELL</a>
@@ -27,25 +27,25 @@ window.HavenComponents = (function () {
         </nav>
 
         <div class="header-actions">
-          <button class="header-action-text" id="header-search-trigger" title="Search HAVEN">
-            <i data-lucide="search" style="width: 16px; height: 16px;"></i> SEARCH
+          <button class="header-action-text" id="header-search-trigger" title="Search HAVEN" aria-label="Open Search">
+            <i data-lucide="search" style="width: 16px; height: 16px;"></i> <span>SEARCH</span>
           </button>
           
-          <a href="saved.html" class="header-action-text" title="Saved Collection" style="position: relative;">
-            SAVED
+          <a href="saved.html" class="header-action-text" title="Saved Collection" aria-label="Saved Properties" style="position: relative;">
+            <span>SAVED</span>
             <span class="badge-count" id="header-fav-count" style="${favCount > 0 ? '' : 'display: none;'}">${favCount}</span>
           </a>
 
-          <a href="account.html" class="header-action-text" title="Account">
-            ACCOUNT
+          <a href="account.html" class="header-action-text" title="Account" aria-label="Account Settings">
+            <span>ACCOUNT</span>
           </a>
 
-          <button id="header-theme-toggle" class="action-icon-btn" title="Toggle Theme" style="width: 32px; height: 32px;">
+          <button id="header-theme-toggle" class="action-icon-btn" title="Toggle Theme" aria-label="Toggle Theme" style="width: 38px; height: 38px;">
             <i data-lucide="${(window.HavenStorage && window.HavenStorage.getTheme() === 'dark') ? 'sun' : 'moon'}" style="width: 16px; height: 16px;"></i>
           </button>
 
-          <button class="mobile-nav-toggle" id="mobile-menu-btn" aria-label="Toggle Menu">
-            <i data-lucide="menu"></i>
+          <button class="mobile-nav-toggle" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+            <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
           </button>
         </div>
       </div>
@@ -57,40 +57,49 @@ window.HavenComponents = (function () {
       mobileMenu = document.createElement('div');
       mobileMenu.id = 'mobile-menu-drawer';
       mobileMenu.className = 'mobile-menu';
+      mobileMenu.setAttribute('role', 'dialog');
+      mobileMenu.setAttribute('aria-modal', 'true');
+      mobileMenu.setAttribute('aria-label', 'Mobile Navigation');
       document.body.appendChild(mobileMenu);
     }
 
     mobileMenu.innerHTML = `
       <div class="mobile-menu-header">
         <a href="index.html" class="brand-logo">HAVEN</a>
-        <button id="mobile-menu-close" class="action-icon-btn"><i data-lucide="x"></i></button>
+        <button id="mobile-menu-close" class="action-icon-btn" aria-label="Close Navigation Menu"><i data-lucide="x"></i></button>
       </div>
 
-      <div class="mobile-menu-links">
+      <nav class="mobile-menu-links" aria-label="Mobile Links">
         <div class="mobile-menu-item">
           <span class="mobile-menu-num">01</span>
-          <a href="properties.html?type=buy" class="nav-link">BUY</a>
+          <a href="properties.html?type=buy" class="nav-link ${activePage === 'buy' ? 'active' : ''}">BUY</a>
         </div>
         <div class="mobile-menu-item">
           <span class="mobile-menu-num">02</span>
-          <a href="properties.html?type=rent" class="nav-link">RENT</a>
+          <a href="properties.html?type=rent" class="nav-link ${activePage === 'rent' ? 'active' : ''}">RENT</a>
         </div>
         <div class="mobile-menu-item">
           <span class="mobile-menu-num">03</span>
-          <a href="sell.html" class="nav-link">SELL</a>
+          <a href="sell.html" class="nav-link ${activePage === 'sell' ? 'active' : ''}">SELL</a>
         </div>
         <div class="mobile-menu-item">
           <span class="mobile-menu-num">04</span>
-          <a href="agents.html" class="nav-link">AGENTS</a>
+          <a href="agents.html" class="nav-link ${activePage === 'agents' ? 'active' : ''}">AGENTS</a>
         </div>
         <div class="mobile-menu-item">
           <span class="mobile-menu-num">05</span>
-          <a href="journal.html" class="nav-link">JOURNAL</a>
+          <a href="journal.html" class="nav-link ${activePage === 'journal' ? 'active' : ''}">JOURNAL</a>
         </div>
-      </div>
+      </nav>
 
-      <div style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 2rem; display: flex; flex-direction: column; gap: 1rem;">
-        <a href="saved.html" style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">SAVED COLLECTION (${favCount})</a>
+      <div style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <a href="saved.html" style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">SAVED COLLECTION (${favCount})</a>
+          <button id="mobile-theme-btn" class="btn btn-outline btn-sm" style="gap: 0.4rem; padding: 0.4rem 0.85rem;">
+            <i data-lucide="${(window.HavenStorage && window.HavenStorage.getTheme() === 'dark') ? 'sun' : 'moon'}" style="width: 14px; height: 14px;"></i>
+            <span id="mobile-theme-label">${(window.HavenStorage && window.HavenStorage.getTheme() === 'dark') ? 'LIGHT' : 'DARK'}</span>
+          </button>
+        </div>
         <a href="account.html" style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">ACCOUNT PREFERENCES</a>
       </div>
     `;
@@ -102,23 +111,60 @@ window.HavenComponents = (function () {
       } else {
         headerEl.classList.remove('scrolled');
       }
-    });
+    }, { passive: true });
 
     // Mobile nav toggle events
     const menuBtn = document.getElementById('mobile-menu-btn');
     const closeBtn = document.getElementById('mobile-menu-close');
-    if (menuBtn && closeBtn) {
-      menuBtn.addEventListener('click', () => mobileMenu.classList.add('open'));
-      closeBtn.addEventListener('click', () => mobileMenu.classList.remove('open'));
+
+    const openDrawer = () => {
+      mobileMenu.classList.add('open');
+      document.body.classList.add('menu-open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
+    };
+
+    const closeDrawer = () => {
+      mobileMenu.classList.remove('open');
+      document.body.classList.remove('menu-open');
+      if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
+    };
+
+    if (menuBtn) menuBtn.addEventListener('click', openDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+
+    // Close on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+        closeDrawer();
+      }
+    });
+
+    // Close mobile menu when clicking any navigation link inside it
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', closeDrawer);
+    });
+
+    // Mobile theme toggle button
+    const mobileThemeBtn = document.getElementById('mobile-theme-btn');
+    if (mobileThemeBtn && window.HavenStorage) {
+      mobileThemeBtn.addEventListener('click', () => {
+        const current = window.HavenStorage.getTheme();
+        const next = current === 'dark' ? 'light' : 'dark';
+        window.HavenStorage.setTheme(next);
+        document.documentElement.setAttribute('data-theme', next);
+        renderHeader(activePage);
+        if (window.HavenUtils) window.HavenUtils.createToast(`Theme updated to ${next}`, 'info');
+      });
     }
 
-    // Bind theme toggle
+    // Desktop theme toggle
     const themeBtn = document.getElementById('header-theme-toggle');
     if (themeBtn && window.HavenStorage) {
       themeBtn.addEventListener('click', () => {
         const current = window.HavenStorage.getTheme();
         const next = current === 'dark' ? 'light' : 'dark';
         window.HavenStorage.setTheme(next);
+        document.documentElement.setAttribute('data-theme', next);
         const icon = themeBtn.querySelector('i');
         if (icon) icon.setAttribute('data-lucide', next === 'dark' ? 'sun' : 'moon');
         if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
@@ -222,7 +268,7 @@ window.HavenComponents = (function () {
             <span class="badge badge-outline" style="background: rgba(244,242,237,0.9); font-size: 0.7rem;">${property.listingType}</span>
           </div>
 
-          <button class="card-fav-btn ${isFav ? 'active' : ''}" data-fav-id="${property.id}" aria-label="Save property">
+          <button class="card-fav-btn ${isFav ? 'active' : ''}" data-fav-id="${property.id}" aria-label="Save property to favorites">
             <i data-lucide="heart"></i>
           </button>
         </div>
@@ -230,7 +276,7 @@ window.HavenComponents = (function () {
         <div class="card-content">
           <div class="card-meta-top">
             <span>${property.type} • ${property.city}</span>
-            <button class="btn-compare-toggle" data-compare-id="${property.id}" style="font-size: 0.72rem; color: ${isCompared ? 'var(--text-primary)' : 'var(--text-muted)'}; background: none; border: none; cursor: pointer; font-weight: 600;">
+            <button class="btn-compare-toggle" data-compare-id="${property.id}" style="font-size: 0.72rem; color: ${isCompared ? 'var(--text-primary)' : 'var(--text-muted)'}; background: none; border: none; cursor: pointer; font-weight: 600; min-height: 28px;">
               ${isCompared ? '✓ COMPARED' : '+ COMPARE'}
             </button>
           </div>
@@ -261,19 +307,22 @@ window.HavenComponents = (function () {
       backdrop = document.createElement('div');
       backdrop.id = 'search-modal-backdrop';
       backdrop.className = 'search-modal-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-label', 'Search Portfolio');
       document.body.appendChild(backdrop);
     }
 
     backdrop.innerHTML = `
       <div class="search-modal-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
           <span class="eyebrow">SEARCH HAVEN PORTFOLIO</span>
-          <button id="close-search-modal" class="action-icon-btn"><i data-lucide="x"></i></button>
+          <button id="close-search-modal" class="action-icon-btn" aria-label="Close Search Modal"><i data-lucide="x"></i></button>
         </div>
 
-        <h2 style="font-family: var(--font-serif); font-size: 2.2rem; margin-bottom: 2rem;">What are you looking for?</h2>
+        <h2 style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3.5vw, 2.2rem); margin-bottom: 1.5rem;">What are you looking for?</h2>
 
-        <form id="modal-search-form" style="display: flex; flex-direction: column; gap: 1.75rem;">
+        <form id="modal-search-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
           <div style="display: flex; gap: 0.5rem; align-items: center;">
             <div class="intent-segment-switcher">
               <button type="button" class="intent-tab-btn active modal-tab-btn" data-intent="buy">BUY</button>
@@ -283,14 +332,14 @@ window.HavenComponents = (function () {
           </div>
 
           <div class="form-group search-input-wrap">
-            <label class="form-label">City or Neighborhood</label>
+            <label class="form-label" for="modal-search-input">City or Neighborhood</label>
             <input type="text" id="modal-search-input" class="form-input" placeholder="e.g. Sector F-7 Islamabad or DHA Lahore..." autocomplete="off">
             <div id="modal-suggestions-dropdown" class="search-suggestions"></div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.25rem;">
             <div class="form-group">
-              <label class="form-label">Property Category</label>
+              <label class="form-label" for="modal-category-select">Property Category</label>
               <select id="modal-category-select" class="form-select">
                 <option value="all">Any Category</option>
                 <option value="Villa">Villa</option>
@@ -304,7 +353,7 @@ window.HavenComponents = (function () {
             </div>
 
             <div class="form-group">
-              <label class="form-label">Bedrooms</label>
+              <label class="form-label" for="modal-beds-select">Bedrooms</label>
               <select id="modal-beds-select" class="form-select">
                 <option value="any">Any Bedrooms</option>
                 <option value="2">2+ Bedrooms</option>
@@ -315,15 +364,18 @@ window.HavenComponents = (function () {
             </div>
           </div>
 
-          <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
-            <button type="submit" class="btn btn-primary btn-lg">SEARCH PROPERTIES →</button>
+          <div style="display: flex; justify-content: flex-end; margin-top: 0.5rem;">
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">SEARCH PROPERTIES →</button>
           </div>
         </form>
       </div>
     `;
 
     if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
-    setTimeout(() => backdrop.classList.add('active'), 10);
+    setTimeout(() => {
+      backdrop.classList.add('active');
+      document.body.classList.add('modal-open');
+    }, 10);
 
     const inputEl = document.getElementById('modal-search-input');
     const suggEl = document.getElementById('modal-suggestions-dropdown');
@@ -342,10 +394,23 @@ window.HavenComponents = (function () {
 
     const closeModal = () => {
       backdrop.classList.remove('active');
+      document.body.classList.remove('modal-open');
       setTimeout(() => backdrop.remove(), 300);
     };
 
     document.getElementById('close-search-modal').addEventListener('click', closeModal);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    const escHandler = (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        window.removeEventListener('keydown', escHandler);
+      }
+    };
+    window.addEventListener('keydown', escHandler);
 
     document.getElementById('modal-search-form').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -364,15 +429,10 @@ window.HavenComponents = (function () {
     });
   }
 
-  function openSellerModal() {
-    window.location.href = 'sell.html';
-  }
-
   return {
     renderHeader,
     renderFooter,
     renderPropertyCard,
-    openSearchModal,
-    openSellerModal
+    openSearchModal
   };
 })();

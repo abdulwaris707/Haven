@@ -1,92 +1,106 @@
 /**
- * HAVEN — Redesigned Editorial Agency Directory Controller
- * Aesthetics: High-Fashion Architectural Agency Directory
+ * HAVEN — Redesigned Agents Directory & Profile Controller
+ * Editorial Identity: 4:5 Rectangular Portraits, Asymmetrical Hero, Specialty Filters & Profile Portfolios
  */
 
 window.HavenAgentsController = (function () {
   'use strict';
 
-  let currentSpecialty = 'all';
+  let activeSpecialty = 'all';
+  let activeCity = 'all';
+  let searchQuery = '';
 
   function initAgentsDirectory() {
     window.HavenComponents.renderHeader('agents');
     window.HavenComponents.renderFooter();
 
-    // Bind Specialty Tab buttons
+    bindDirectoryEvents();
+    renderDirectory();
+  }
+
+  function bindDirectoryEvents() {
+    // Specialty category tabs
     document.querySelectorAll('.specialty-tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.specialty-tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        currentSpecialty = btn.getAttribute('data-specialty');
+        activeSpecialty = btn.getAttribute('data-specialty');
         renderDirectory();
       });
     });
 
+    // City filter
+    const citySelect = document.getElementById('agent-city-filter');
+    if (citySelect) {
+      citySelect.addEventListener('change', (e) => {
+        activeCity = e.target.value;
+        renderDirectory();
+      });
+    }
+
+    // Search input
     const searchInput = document.getElementById('agent-search-input');
-    const cityFilter = document.getElementById('agent-city-filter');
-
-    if (searchInput) searchInput.addEventListener('input', window.HavenUtils.debounce(renderDirectory, 150));
-    if (cityFilter) cityFilter.addEventListener('change', renderDirectory);
-
-    renderDirectory();
+    if (searchInput) {
+      searchInput.addEventListener('input', (e) => {
+        searchQuery = e.target.value.toLowerCase().trim();
+        renderDirectory();
+      });
+    }
   }
 
   function renderDirectory() {
-    const searchInput = document.getElementById('agent-search-input');
-    const cityFilter = document.getElementById('agent-city-filter');
-
-    const q = searchInput ? searchInput.value.toLowerCase().trim() : '';
-    const city = cityFilter ? cityFilter.value : 'all';
-
-    let list = window.HAVEN_AGENTS || [];
+    const agents = window.HAVEN_AGENTS || [];
+    let list = agents;
 
     // Filter by Specialty
-    if (currentSpecialty !== 'all') {
-      list = list.filter(a => a.title.toLowerCase().includes(currentSpecialty.toLowerCase()));
-    }
-
-    // Filter by City
-    if (city !== 'all') {
-      list = list.filter(a => a.city.toLowerCase() === city.toLowerCase());
-    }
-
-    // Filter by Search Keyword
-    if (q !== '') {
+    if (activeSpecialty !== 'all') {
       list = list.filter(a => 
-        a.name.toLowerCase().includes(q) ||
-        a.agency.toLowerCase().includes(q) ||
-        a.city.toLowerCase().includes(q) ||
-        a.title.toLowerCase().includes(q)
+        (a.specialties && a.specialties.some(s => s.toLowerCase().includes(activeSpecialty.toLowerCase()))) ||
+        (a.title && a.title.toLowerCase().includes(activeSpecialty.toLowerCase()))
       );
     }
 
-    // Render Featured Advisor Spotlight (First Advisor)
+    // Filter by City
+    if (activeCity !== 'all') {
+      list = list.filter(a => a.city.toLowerCase() === activeCity.toLowerCase());
+    }
+
+    // Filter by Search Query
+    if (searchQuery) {
+      list = list.filter(a => 
+        a.name.toLowerCase().includes(searchQuery) ||
+        a.agency.toLowerCase().includes(searchQuery) ||
+        a.title.toLowerCase().includes(searchQuery)
+      );
+    }
+
+    // Render Featured Spotlight (Tariq Mahmood)
     const spotlightContainer = document.getElementById('featured-advisor-container');
     if (spotlightContainer) {
-      const topAgent = window.HAVEN_AGENTS[0];
+      const topAgent = agents.find(a => a.id === 'agent-1') || agents[0];
       if (topAgent) {
         spotlightContainer.innerHTML = `
-          <div class="featured-advisor-spotlight revealed">
+          <div class="featured-advisor-spotlight reveal-on-scroll revealed">
             <div class="featured-advisor-portrait">
               <img src="${topAgent.photo}" alt="${topAgent.name}">
             </div>
 
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
-              <span class="eyebrow">FEATURED ADVISOR</span>
-              <h2 style="font-size: clamp(2.5rem, 4.5vw, 4rem); line-height: 1.05;">${topAgent.name}</h2>
-              <div style="font-size: 1rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.12em;">
-                ${topAgent.title} • ${topAgent.city}
+            <div>
+              <span class="eyebrow">FEATURED ADVISOR OF THE MONTH</span>
+              <h2 style="font-size: clamp(2.4rem, 4.5vw, 3.8rem); line-height: 1.05; margin-top: 0.25rem; margin-bottom: 0.5rem;">${topAgent.name}</h2>
+              <div style="font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted); margin-bottom: 1.25rem;">
+                ${topAgent.title} • ${topAgent.agency}
               </div>
 
-              <blockquote style="font-family: var(--font-serif); font-size: 1.6rem; font-style: italic; line-height: 1.35; color: var(--text-primary); border-left: 2px solid var(--text-primary); padding-left: 1.5rem; margin: 0.5rem 0;">
-                "Helping clients discover spaces that resonate with their lifestyle and personal values."
+              <blockquote class="agent-quote-block">
+                "HAVEN allows us to represent homes that have authentic architectural soul. We believe in curated spaces, not mass transactions."
               </blockquote>
 
-              <p style="font-size: 0.95rem; color: var(--text-secondary); max-width: 580px;">
+              <p style="font-size: 1.05rem; line-height: 1.75; color: var(--text-secondary); margin-bottom: 1.75rem;">
                 ${topAgent.bio}
               </p>
 
-              <div>
+              <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
                 <a href="agent.html?id=${topAgent.id}" class="btn btn-primary btn-lg">VIEW PROFILE →</a>
               </div>
             </div>
@@ -107,20 +121,20 @@ window.HavenAgentsController = (function () {
 
     if (list.length === 0) {
       gridContainer.innerHTML = `
-        <div class="empty-state" style="grid-column: 1 / -1;">
-          <h3 class="empty-state-title">No Advisors Match Your Criteria</h3>
-          <p class="empty-state-text">Try selecting a different specialty or location filter.</p>
+        <div class="empty-state" style="grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center;">
+          <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem;">No Advisors Match Your Criteria</h3>
+          <p class="empty-state-text" style="color: var(--text-muted);">Try selecting a different specialty or location filter.</p>
         </div>
       `;
       return;
     }
 
-    gridContainer.innerHTML = list.map((agent, idx) => `
+    gridContainer.innerHTML = list.map((agent) => `
       <article class="agent-editorial-card revealed">
-        <a href="agent.html?id=${agent.id}" class="agent-portrait-wrap">
+        <a href="agent.html?id=${agent.id}" class="agent-portrait-wrap" aria-label="View profile of ${agent.name}">
           <img src="${agent.photo}" alt="${agent.name}" loading="lazy">
           <div class="agent-portrait-overlay">
-            <span style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">
+            <span style="font-size: 0.82rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;">
               VIEW PROFILE →
             </span>
           </div>
@@ -163,8 +177,8 @@ window.HavenAgentsController = (function () {
         <div style="display: flex; flex-direction: column; gap: 1.5rem;">
           <div>
             <span class="eyebrow">LICENSED ADVISOR / ${agent.city.toUpperCase()}</span>
-            <h1 style="font-size: clamp(3rem, 6vw, 4.8rem); margin-top: 0.2rem; margin-bottom: 0.4rem;">${agent.name}</h1>
-            <div style="font-size: 1.15rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">${agent.title} • ${agent.agency}</div>
+            <h1 style="font-size: clamp(2.8rem, 5.5vw, 4.8rem); margin-top: 0.2rem; margin-bottom: 0.4rem; line-height: 1.05;">${agent.name}</h1>
+            <div style="font-size: 1.05rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.1em;">${agent.title} • ${agent.agency}</div>
           </div>
 
           <blockquote class="agent-quote-block">
@@ -177,7 +191,7 @@ window.HavenAgentsController = (function () {
 
           <div class="hairline-divider" style="margin: 1.5rem 0;"></div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem;">
             <div>
               <span class="eyebrow">SPECIALIZATION</span>
               <div style="font-size: 1.05rem; font-weight: 500;">${agent.title}</div>
@@ -189,16 +203,16 @@ window.HavenAgentsController = (function () {
           </div>
 
           <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
-            <a href="tel:${agent.phone}" class="btn btn-primary btn-lg">CALL ${agent.phone}</a>
-            <a href="mailto:${agent.email}?subject=Inquiry%20for%20${encodeURIComponent(agent.name)}" class="btn btn-outline btn-lg">EMAIL ADVISOR</a>
+            <a href="tel:${agent.phone}" class="btn btn-primary btn-lg" style="flex: 1; min-width: 200px;">CALL ${agent.phone}</a>
+            <a href="mailto:${agent.email}?subject=Inquiry%20for%20${encodeURIComponent(agent.name)}" class="btn btn-outline btn-lg" style="flex: 1; min-width: 200px;">EMAIL ADVISOR</a>
           </div>
         </div>
       </div>
 
       <!-- Testimonial Section -->
-      <div style="background-color: var(--bg-surface); border: 1px solid var(--border-color); padding: 4rem; margin-bottom: 5rem; text-align: center;">
+      <div style="background-color: var(--bg-surface); border: 1px solid var(--border-color); padding: clamp(2rem, 5vw, 4rem); margin-bottom: clamp(3rem, 5vw, 5rem); text-align: center;">
         <span class="eyebrow">CLIENT VERIFIED TESTIMONIAL</span>
-        <blockquote style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3.5vw, 2.5rem); font-style: italic; max-width: 820px; margin: 1rem auto 1.5rem; line-height: 1.3;">
+        <blockquote style="font-family: var(--font-serif); font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-style: italic; max-width: 820px; margin: 1rem auto 1.5rem; line-height: 1.35;">
           "${agent.name.split(' ')[0]} understood exactly what our family needed. The acquisition was executed with complete discretion and structural integrity."
         </blockquote>
         <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);">
@@ -215,7 +229,7 @@ window.HavenAgentsController = (function () {
       <div class="asymmetrical-properties-grid">
         ${agentProps.length > 0
           ? agentProps.map(p => window.HavenComponents.renderPropertyCard(p)).join('')
-          : '<div class="empty-state" style="grid-column: 1/-1;"><p>No active properties currently listed for this advisor.</p></div>'}
+          : '<div class="empty-state" style="grid-column: 1/-1; text-align: center; padding: 3rem 1rem;"><p style="color: var(--text-muted);">No active properties currently listed for this advisor.</p></div>'}
       </div>
     `;
 

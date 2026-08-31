@@ -1,6 +1,6 @@
 /**
  * HAVEN — Redesigned Discovery & Properties Controller
- * Features: Live BUY/RENT/ALL Segment Switcher, Leaflet Map Sync, Multi-Filter Engine
+ * Features: Live BUY/RENT/ALL Segment Switcher, Leaflet Map Sync, Mobile Map Toggle, Multi-Filter Engine
  */
 
 window.HavenPropertiesController = (function () {
@@ -11,6 +11,7 @@ window.HavenPropertiesController = (function () {
   let currentCategory = 'all';
   let currentBeds = 'any';
   let currentSort = 'featured';
+  let isMobileMapVisible = false;
 
   function init() {
     window.HavenComponents.renderHeader(getInitialActiveTab());
@@ -60,28 +61,65 @@ window.HavenPropertiesController = (function () {
       });
     });
 
+    // Mobile Map Toggle Button
+    const mobileMapBtn = document.getElementById('mobile-map-toggle-btn');
+    const mapCol = document.getElementById('discovery-map-col');
+    const toggleText = document.getElementById('mobile-map-toggle-text');
+
+    if (mobileMapBtn && mapCol) {
+      mobileMapBtn.addEventListener('click', () => {
+        isMobileMapVisible = !isMobileMapVisible;
+        if (isMobileMapVisible) {
+          mapCol.classList.add('mobile-visible');
+          if (toggleText) toggleText.textContent = 'VIEW LIST';
+          const icon = mobileMapBtn.querySelector('i');
+          if (icon) icon.setAttribute('data-lucide', 'list');
+          if (window.HavenMap && window.HavenMap.getMapInstance()) {
+            setTimeout(() => {
+              window.HavenMap.getMapInstance().invalidateSize();
+            }, 200);
+          }
+        } else {
+          mapCol.classList.remove('mobile-visible');
+          if (toggleText) toggleText.textContent = 'VIEW MAP';
+          const icon = mobileMapBtn.querySelector('i');
+          if (icon) icon.setAttribute('data-lucide', 'map');
+        }
+        if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+      });
+    }
+
     // Filter drawer toggle
     const drawerBackdrop = document.getElementById('filter-drawer-backdrop');
     const drawer = document.getElementById('filter-drawer');
     const toggleBtn = document.getElementById('btn-toggle-filters');
     const closeBtn = document.getElementById('close-filter-drawer');
 
-    if (toggleBtn && drawer && drawerBackdrop) {
-      toggleBtn.addEventListener('click', () => {
+    const openDrawer = () => {
+      if (drawer && drawerBackdrop) {
         drawerBackdrop.classList.add('active');
         drawer.classList.add('active');
-      });
-    }
+        document.body.classList.add('modal-open');
+      }
+    };
 
     const closeDrawer = () => {
       if (drawer && drawerBackdrop) {
         drawerBackdrop.classList.remove('active');
         drawer.classList.remove('active');
+        document.body.classList.remove('modal-open');
       }
     };
 
+    if (toggleBtn) toggleBtn.addEventListener('click', openDrawer);
     if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
     if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && drawer && drawer.classList.contains('active')) {
+        closeDrawer();
+      }
+    });
 
     // City select inside drawer
     const citySelect = document.getElementById('filter-city');
@@ -208,9 +246,9 @@ window.HavenPropertiesController = (function () {
 
     if (properties.length === 0) {
       gridContainer.innerHTML = `
-        <div class="empty-state" style="grid-column: 1 / -1;">
-          <h3 class="empty-state-title">No Residences Match Your Filter Criteria</h3>
-          <p class="empty-state-text">Try switching between For Sale / For Rent or resetting location filters.</p>
+        <div class="empty-state" style="grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center;">
+          <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem;">No Residences Match Your Filter Criteria</h3>
+          <p class="empty-state-text" style="color: var(--text-muted); font-size: 0.95rem;">Try switching between For Sale / For Rent or resetting location filters.</p>
         </div>
       `;
       return;

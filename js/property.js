@@ -17,9 +17,9 @@ window.HavenPropertyDetailController = (function () {
     if (!currentProperty) {
       document.getElementById('property-detail-main').innerHTML = `
         <div class="container section">
-          <div class="empty-state">
-            <h3 class="empty-state-title">Property Not Found</h3>
-            <p class="empty-state-text">The requested residence could not be retrieved.</p>
+          <div class="empty-state" style="padding: 4rem 2rem; text-align: center;">
+            <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 0.5rem;">Property Not Found</h3>
+            <p class="empty-state-text" style="color: var(--text-muted); margin-bottom: 1.5rem;">The requested residence could not be retrieved.</p>
             <a href="properties.html" class="btn btn-primary">Discover Properties</a>
           </div>
         </div>
@@ -41,20 +41,20 @@ window.HavenPropertyDetailController = (function () {
     if (!mainEl) return;
 
     mainEl.innerHTML = `
-      <div class="container" style="padding-top: 2rem; padding-bottom: 5rem;">
+      <div class="container" style="padding-top: clamp(1.5rem, 3vw, 2.5rem); padding-bottom: clamp(3rem, 5vw, 5rem);">
         <!-- Top Actions Bar -->
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
-          <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.14em;">
+          <nav aria-label="Breadcrumbs" style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.14em;">
             <a href="index.html">HAVEN</a> / <a href="properties.html">PROPERTIES</a> / <span style="color: var(--text-primary); font-weight: 600;">${prop.city}</span>
-          </div>
+          </nav>
 
-          <div style="display: flex; gap: 1rem;">
-            <button class="btn btn-outline btn-sm card-fav-btn ${isFav ? 'active' : ''}" data-fav-id="${prop.id}" style="position: static; width: auto; height: auto; border-radius: var(--radius-sm); padding: 0.45rem 1rem; gap: 0.5rem;">
+          <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button class="btn btn-outline btn-sm card-fav-btn ${isFav ? 'active' : ''}" data-fav-id="${prop.id}" style="position: static; width: auto; height: auto; border-radius: var(--radius-sm); padding: 0.5rem 1.1rem; gap: 0.5rem;" aria-label="Save this residence">
               <i data-lucide="heart" style="width: 14px; height: 14px;"></i>
               <span>${isFav ? 'SAVED' : 'SAVE HOME'}</span>
             </button>
 
-            <button class="btn btn-outline btn-sm btn-compare-toggle" data-compare-id="${prop.id}">
+            <button class="btn btn-outline btn-sm btn-compare-toggle" data-compare-id="${prop.id}" aria-label="Compare property">
               + COMPARE
             </button>
           </div>
@@ -62,18 +62,18 @@ window.HavenPropertyDetailController = (function () {
 
         <!-- Asymmetrical Editorial Photo Gallery -->
         <div class="details-gallery-asymmetrical">
-          <div class="gallery-hero-photo" data-index="0">
+          <div class="gallery-hero-photo" data-index="0" role="button" aria-label="View main photo in full screen">
             <img src="${prop.images[0]}" alt="${prop.title}">
           </div>
 
           <div class="gallery-side-photos">
             ${prop.images[1] ? `
-              <div class="gallery-side-photo" data-index="1">
+              <div class="gallery-side-photo" data-index="1" role="button" aria-label="View photo 2 in full screen">
                 <img src="${prop.images[1]}" alt="${prop.title}">
               </div>
             ` : ''}
             ${prop.images[2] ? `
-              <div class="gallery-side-photo" data-index="2">
+              <div class="gallery-side-photo" data-index="2" role="button" aria-label="View photo 3 in full screen">
                 <img src="${prop.images[2]}" alt="${prop.title}">
               </div>
             ` : ''}
@@ -81,14 +81,14 @@ window.HavenPropertyDetailController = (function () {
         </div>
 
         <!-- Oversized Typography Header -->
-        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 2rem; margin-bottom: 3.5rem;">
+        <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1.5rem; margin-bottom: clamp(2rem, 4vw, 3.5rem);">
           <div>
             <span class="eyebrow">${prop.listingType} • ${prop.type}</span>
-            <h1 style="font-size: clamp(2.8rem, 5vw, 4.5rem); margin-top: 0.2rem; margin-bottom: 0.4rem; line-height: 1.05;">${prop.title}</h1>
+            <h1 style="font-size: clamp(2.4rem, 4.5vw, 4.5rem); margin-top: 0.2rem; margin-bottom: 0.4rem; line-height: 1.05;">${prop.title}</h1>
             <div style="font-size: 1.1rem; color: var(--text-muted);">${prop.location}</div>
           </div>
 
-          <div style="text-align: right;">
+          <div style="text-align: left;">
             <span class="eyebrow">ASKING PRICE</span>
             <div class="detail-price-text price-text">
               ${prop.priceDisplay || window.HavenUtils.formatCurrency(prop.price, prop.listingType)}
@@ -99,32 +99,32 @@ window.HavenPropertyDetailController = (function () {
         <hr class="hairline-divider">
 
         <!-- Editorial Specs Line -->
-        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: 4rem;">
+        <div class="property-specs-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: clamp(2.5rem, 4vw, 4rem);">
           <div>
             <span class="eyebrow">BEDROOMS</span>
-            <div style="font-family: var(--font-serif); font-size: 2.5rem;">${prop.bedrooms || 'N/A'}</div>
+            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${prop.bedrooms || 'N/A'}</div>
           </div>
           <div>
             <span class="eyebrow">BATHROOMS</span>
-            <div style="font-family: var(--font-serif); font-size: 2.5rem;">${prop.bathrooms || 'N/A'}</div>
+            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${prop.bathrooms || 'N/A'}</div>
           </div>
           <div>
             <span class="eyebrow">TOTAL AREA</span>
-            <div style="font-family: var(--font-serif); font-size: 2.5rem;">${window.HavenUtils.formatNumber(prop.squareFeet)} SQ FT</div>
+            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${window.HavenUtils.formatNumber(prop.squareFeet)} SQ FT</div>
           </div>
           <div>
             <span class="eyebrow">PARKING BAYS</span>
-            <div style="font-family: var(--font-serif); font-size: 2.5rem;">${prop.parking || 2}</div>
+            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${prop.parking || 2}</div>
           </div>
         </div>
 
         <!-- Main Layout (Story + Sidebar) -->
         <div class="property-details-editorial-layout">
-          <div style="display: flex; flex-direction: column; gap: 4rem;">
+          <div style="display: flex; flex-direction: column; gap: clamp(2.5rem, 4vw, 4rem);">
             <!-- About Section -->
             <div>
               <span class="eyebrow">THE RESIDENCE</span>
-              <h2 style="font-size: 2.5rem; margin-top: 0.25rem; margin-bottom: 1.25rem;">About this home</h2>
+              <h2 style="font-size: clamp(2rem, 3vw, 2.5rem); margin-top: 0.25rem; margin-bottom: 1.25rem;">About this home</h2>
               <p style="font-size: 1.15rem; line-height: 1.85; color: var(--text-secondary); max-width: 720px;">
                 ${prop.description}
               </p>
@@ -133,7 +133,7 @@ window.HavenPropertyDetailController = (function () {
             <!-- Features & Amenities List -->
             <div>
               <span class="eyebrow">AMENITIES & FEATURES</span>
-              <h3 style="font-size: 2rem; margin-top: 0.25rem; margin-bottom: 1.5rem;">Features</h3>
+              <h3 style="font-size: 1.8rem; margin-top: 0.25rem; margin-bottom: 1.5rem;">Features</h3>
 
               <div style="display: flex; flex-direction: column;">
                 ${(prop.amenities || ["Garden", "Security System", "Solar Backup", "Central AC"]).map(feature => `
@@ -148,33 +148,33 @@ window.HavenPropertyDetailController = (function () {
             <!-- Interactive Location Map -->
             <div>
               <span class="eyebrow">LOCATION & AREA</span>
-              <h3 style="font-size: 2rem; margin-top: 0.25rem; margin-bottom: 1rem;">Map & Neighborhood</h3>
+              <h3 style="font-size: 1.8rem; margin-top: 0.25rem; margin-bottom: 1rem;">Map & Neighborhood</h3>
               <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 1.5rem;">
                 Situated in ${prop.location}. Explore surrounding landscape and road connections.
               </p>
-              <div id="property-detail-map" style="width: 100%; height: 420px; border: 1px solid var(--border-color);"></div>
+              <div id="property-detail-map" style="width: 100%; height: clamp(280px, 40vw, 420px); border: 1px solid var(--border-color);"></div>
             </div>
 
             <!-- Integrated Mortgage Calculator -->
             <div style="border-top: 1px solid var(--border-color); padding-top: 3rem;" id="mortgage-calc-section">
               <span class="eyebrow">FINANCIAL ADVISORY</span>
-              <h3 style="font-size: 2rem; margin-top: 0.25rem; margin-bottom: 1.5rem;">Estimate Your Monthly Payment</h3>
+              <h3 style="font-size: 1.8rem; margin-top: 0.25rem; margin-bottom: 1.5rem;">Estimate Your Monthly Payment</h3>
 
-              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+              <div class="mortgage-form-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
                 <div class="form-group">
-                  <label class="form-label">Property Price (PKR)</label>
+                  <label class="form-label" for="calc-price">Property Price (PKR)</label>
                   <input type="number" id="calc-price" class="form-input" value="${prop.price}">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Down Payment (%)</label>
+                  <label class="form-label" for="calc-down-percent">Down Payment (%)</label>
                   <input type="number" id="calc-down-percent" class="form-input" value="20" min="5" max="90">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Interest Rate (% Annual)</label>
+                  <label class="form-label" for="calc-interest">Interest Rate (% Annual)</label>
                   <input type="number" id="calc-interest" class="form-input" value="11.5" step="0.1">
                 </div>
                 <div class="form-group">
-                  <label class="form-label">Tenure (Years)</label>
+                  <label class="form-label" for="calc-tenure">Tenure (Years)</label>
                   <select id="calc-tenure" class="form-select">
                     <option value="10">10 Years</option>
                     <option value="15">15 Years</option>
@@ -184,13 +184,13 @@ window.HavenPropertyDetailController = (function () {
                 </div>
               </div>
 
-              <div style="padding: 2rem; background-color: var(--bg-surface); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
+              <div style="padding: clamp(1.25rem, 3vw, 2rem); background-color: var(--bg-surface); border: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;">
                 <div>
                   <span class="eyebrow">ESTIMATED PAYMENT</span>
-                  <div class="price-text" style="font-size: 2.5rem;" id="calc-monthly-output">PKR 0</div>
+                  <div class="price-text" style="font-size: clamp(1.8rem, 3vw, 2.5rem);" id="calc-monthly-output">PKR 0</div>
                 </div>
 
-                <div style="display: flex; gap: 2rem; font-size: 0.9rem;">
+                <div style="display: flex; gap: 2rem; font-size: 0.9rem; flex-wrap: wrap;">
                   <div>
                     <span style="color: var(--text-muted); display: block;">Principal & Interest</span>
                     <strong id="calc-principal-interest" class="price-text">PKR 0</strong>
@@ -205,15 +205,15 @@ window.HavenPropertyDetailController = (function () {
           </div>
 
           <!-- Sticky Editorial Agent Card -->
-          <aside style="position: sticky; top: calc(var(--header-height) + 20px); border: 1px solid var(--border-color); padding: 2rem; background-color: var(--bg-surface); display: flex; flex-direction: column; gap: 1.5rem;">
+          <aside style="position: sticky; top: calc(var(--header-height) + 20px); border: 1px solid var(--border-color); padding: clamp(1.5rem, 3vw, 2rem); background-color: var(--bg-surface); display: flex; flex-direction: column; gap: 1.5rem;">
             <span class="eyebrow">PROPERTY ADVISOR</span>
 
-            <div style="display: flex; items-center; gap: 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
               <img src="${agent.photo}" alt="${agent.name}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 50%;">
               <div>
-                <h4 style="font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 0.1rem;">${agent.name}</h4>
-                <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase;">${agent.title}</div>
-                <div style="font-size: 0.8rem; color: var(--text-primary); font-weight: 600;">${agent.agency}</div>
+                <h4 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.1rem;">${agent.name}</h4>
+                <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">${agent.title}</div>
+                <div style="font-size: 0.78rem; color: var(--text-primary); font-weight: 600;">${agent.agency}</div>
               </div>
             </div>
 
@@ -308,6 +308,9 @@ window.HavenPropertyDetailController = (function () {
       backdrop.id = 'lightbox-backdrop';
       backdrop.className = 'modal-backdrop';
       backdrop.style.backgroundColor = 'rgba(0,0,0,0.96)';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-label', 'Photo Gallery Lightbox');
       document.body.appendChild(backdrop);
     }
 
@@ -319,22 +322,26 @@ window.HavenPropertyDetailController = (function () {
     };
 
     backdrop.innerHTML = `
-      <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 2rem;">
-        <button id="close-lightbox" class="action-icon-btn" style="position: absolute; top: 20px; right: 20px; color: #FFFFFF; background: rgba(255,255,255,0.2);"><i data-lucide="x"></i></button>
-        <button id="prev-lightbox" class="action-icon-btn" style="position: absolute; left: 20px; color: #FFFFFF; background: rgba(255,255,255,0.2); width: 48px; height: 48px;"><i data-lucide="chevron-left"></i></button>
+      <div style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: 1.5rem;">
+        <button id="close-lightbox" class="action-icon-btn" style="position: absolute; top: 20px; right: 20px; color: #FFFFFF; background: rgba(255,255,255,0.2);" aria-label="Close Lightbox"><i data-lucide="x"></i></button>
+        <button id="prev-lightbox" class="action-icon-btn" style="position: absolute; left: 15px; color: #FFFFFF; background: rgba(255,255,255,0.2); width: 44px; height: 44px;" aria-label="Previous Photo"><i data-lucide="chevron-left"></i></button>
         <img class="lightbox-img" src="${images[currentIndex]}" style="max-width: 90vw; max-height: 85vh; object-fit: contain;">
-        <button id="next-lightbox" class="action-icon-btn" style="position: absolute; right: 20px; color: #FFFFFF; background: rgba(255,255,255,0.2); width: 48px; height: 48px;"><i data-lucide="chevron-right"></i></button>
-        <div class="lightbox-counter" style="position: absolute; bottom: 25px; color: #FFFFFF; font-size: 0.9rem; background: rgba(0,0,0,0.6); padding: 4px 14px; border-radius: 9999px;">
+        <button id="next-lightbox" class="action-icon-btn" style="position: absolute; right: 15px; color: #FFFFFF; background: rgba(255,255,255,0.2); width: 44px; height: 44px;" aria-label="Next Photo"><i data-lucide="chevron-right"></i></button>
+        <div class="lightbox-counter" style="position: absolute; bottom: 20px; color: #FFFFFF; font-size: 0.85rem; background: rgba(0,0,0,0.6); padding: 4px 14px; border-radius: 9999px;">
           ${currentIndex + 1} / ${images.length}
         </div>
       </div>
     `;
 
     if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
-    setTimeout(() => backdrop.classList.add('active'), 10);
+    setTimeout(() => {
+      backdrop.classList.add('active');
+      document.body.classList.add('modal-open');
+    }, 10);
 
     const close = () => {
       backdrop.classList.remove('active');
+      document.body.classList.remove('modal-open');
       setTimeout(() => backdrop.remove(), 300);
     };
 
@@ -347,6 +354,14 @@ window.HavenPropertyDetailController = (function () {
       currentIndex = (currentIndex - 1 + images.length) % images.length;
       renderImg();
     });
+
+    const escHandler = (e) => {
+      if (e.key === 'Escape') {
+        close();
+        window.removeEventListener('keydown', escHandler);
+      }
+    };
+    window.addEventListener('keydown', escHandler);
   }
 
   function openInquiryModal(property, agent) {
@@ -355,39 +370,42 @@ window.HavenPropertyDetailController = (function () {
       backdrop = document.createElement('div');
       backdrop.id = 'inquiry-modal-backdrop';
       backdrop.className = 'modal-backdrop';
+      backdrop.setAttribute('role', 'dialog');
+      backdrop.setAttribute('aria-modal', 'true');
+      backdrop.setAttribute('aria-label', 'Schedule Private Viewing');
       document.body.appendChild(backdrop);
     }
 
     backdrop.innerHTML = `
-      <div class="modal-card" style="padding: 2.5rem;">
+      <div class="modal-card" style="padding: clamp(1.5rem, 4vw, 2.5rem);">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
-          <h3 style="font-family: var(--font-serif); font-size: 1.8rem;">Schedule Private Viewing</h3>
-          <button id="close-inquiry-modal" class="action-icon-btn"><i data-lucide="x"></i></button>
+          <h3 style="font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 1.8rem);">Schedule Private Viewing</h3>
+          <button id="close-inquiry-modal" class="action-icon-btn" aria-label="Close Viewing Modal"><i data-lucide="x"></i></button>
         </div>
         <form id="inquiry-form" style="display: flex; flex-direction: column; gap: 1.25rem;">
           <div class="form-group">
-            <label class="form-label">Full Name *</label>
+            <label class="form-label" for="inq-name">Full Name *</label>
             <input type="text" id="inq-name" class="form-input" required>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem;">
             <div class="form-group">
-              <label class="form-label">Email *</label>
+              <label class="form-label" for="inq-email">Email *</label>
               <input type="email" id="inq-email" class="form-input" required>
             </div>
             <div class="form-group">
-              <label class="form-label">Phone *</label>
+              <label class="form-label" for="inq-phone">Phone *</label>
               <input type="tel" id="inq-phone" class="form-input" required>
             </div>
           </div>
 
-          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem;">
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.25rem;">
             <div class="form-group">
-              <label class="form-label">Preferred Date *</label>
+              <label class="form-label" for="inq-date">Preferred Date *</label>
               <input type="date" id="inq-date" class="form-input" required>
             </div>
             <div class="form-group">
-              <label class="form-label">Preferred Time *</label>
+              <label class="form-label" for="inq-time">Preferred Time *</label>
               <select id="inq-time" class="form-select" required>
                 <option value="11:00 AM">11:00 AM</option>
                 <option value="02:00 PM">02:00 PM</option>
@@ -396,24 +414,40 @@ window.HavenPropertyDetailController = (function () {
             </div>
           </div>
 
-          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem;">
-            <button type="button" class="btn btn-outline" id="cancel-inquiry-modal">Cancel</button>
-            <button type="submit" class="btn btn-primary">Confirm Viewing Request</button>
+          <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button type="button" class="btn btn-outline" id="cancel-inquiry-modal" style="flex: 1;">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="flex: 1;">Confirm Viewing</button>
           </div>
         </form>
       </div>
     `;
 
     if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
-    setTimeout(() => backdrop.classList.add('active'), 10);
+    setTimeout(() => {
+      backdrop.classList.add('active');
+      document.body.classList.add('modal-open');
+    }, 10);
 
     const closeModal = () => {
       backdrop.classList.remove('active');
+      document.body.classList.remove('modal-open');
       setTimeout(() => backdrop.remove(), 300);
     };
 
     document.getElementById('close-inquiry-modal').addEventListener('click', closeModal);
     document.getElementById('cancel-inquiry-modal').addEventListener('click', closeModal);
+
+    backdrop.addEventListener('click', (e) => {
+      if (e.target === backdrop) closeModal();
+    });
+
+    const escHandler = (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        window.removeEventListener('keydown', escHandler);
+      }
+    };
+    window.addEventListener('keydown', escHandler);
 
     document.getElementById('inquiry-form').addEventListener('submit', (e) => {
       e.preventDefault();

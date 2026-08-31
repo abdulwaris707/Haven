@@ -1,6 +1,6 @@
 /* ==========================================================================
-   HAVEN — Redesigned Editorial Pages CSS & Agents Directory Redesign
-   Header, Hero, Featured Property, Agents Editorial Directory, Agent Profile
+   HAVEN — Redesigned Editorial Pages CSS & Layouts
+   Hero, Featured Showcase, Asymmetrical Grids, Details, Agents, Journal, Sell
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -8,20 +8,18 @@
    -------------------------------------------------------------------------- */
 .hero-editorial {
   position: relative;
-  height: calc(92vh - var(--header-height));
-  min-height: 620px;
+  min-height: calc(90vh - var(--header-height));
   width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-bottom: 2.5rem;
+  padding-bottom: clamp(1.5rem, 4vw, 2.5rem);
   overflow: hidden;
 }
 
 .hero-editorial-bg {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
@@ -36,15 +34,14 @@
 
 .hero-overlay-subtle {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.3) 0%, rgba(0, 0, 0, 0.1) 60%, rgba(244, 242, 237, 0.95) 96%, var(--bg-primary) 100%);
+  background: linear-gradient(180deg, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.1) 60%, rgba(244,242,237,0.95) 96%, var(--bg-primary) 100%);
 }
 
 [data-theme="dark"] .hero-overlay-subtle {
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.3) 60%, rgba(23, 23, 21, 0.95) 96%, var(--bg-primary) 100%);
+  background: linear-gradient(180deg, rgba(0,0,0,0.5) 0%, rgba(0,0,0,0.3) 60%, rgba(23,23,21,0.95) 96%, var(--bg-primary) 100%);
 }
 
 .hero-text-content {
@@ -52,34 +49,34 @@
   z-index: 2;
   color: #FFFFFF;
   margin-top: auto;
-  margin-bottom: 3.5rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .hero-text-content h1 {
   color: #FFFFFF;
-  font-size: clamp(3.2rem, 7vw, 6.25rem);
+  font-size: clamp(2.8rem, 6.5vw, 6.25rem);
   line-height: 1.02;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
   letter-spacing: -0.02em;
 }
 
 .hero-text-content p {
   color: rgba(255, 255, 255, 0.9);
-  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
   max-width: 540px;
   font-weight: 300;
 }
 
 /* Featured Property 01 (Asymmetrical Showcase) */
 .featured-showcase-section {
-  padding-top: 6rem;
-  padding-bottom: 6rem;
+  padding-top: clamp(3.5rem, 6vw, 6rem);
+  padding-bottom: clamp(3.5rem, 6vw, 6rem);
 }
 
 .showcase-grid {
   display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 4rem;
+  grid-template-columns: 1.35fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
 }
 
@@ -109,13 +106,13 @@
 }
 
 .showcase-info h2 {
-  font-size: clamp(2.5rem, 4vw, 3.8rem);
+  font-size: clamp(2.2rem, 3.8vw, 3.8rem);
   line-height: 1.08;
 }
 
 .showcase-price {
   font-family: var(--font-sans);
-  font-size: 2.2rem;
+  font-size: clamp(1.75rem, 3vw, 2.2rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -127,22 +124,96 @@
 .asymmetrical-properties-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3rem 2.5rem;
+  gap: clamp(2rem, 3.5vw, 3rem) clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+/* Location Editorial Grid */
+.locations-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.location-editorial-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 1.5rem;
+  background-color: var(--bg-surface-alt);
+}
+
+.location-editorial-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.location-editorial-card:hover img {
+  transform: scale(1.05);
+}
+
+.location-editorial-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
+  z-index: 1;
+}
+
+.location-editorial-content {
+  position: relative;
+  z-index: 2;
+  color: #FFFFFF;
+}
+
+/* Lifestyle Story Section */
+.lifestyle-story-section {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: clamp(2rem, 4vw, 4rem);
+  align-items: center;
+}
+
+/* Seller Steps Grid */
+.seller-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.seller-step-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 1.5rem;
+}
+
+.seller-step-num {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 2.5vw, 2.2rem);
+  color: var(--text-muted);
+  line-height: 1;
 }
 
 /* --------------------------------------------------------------------------
-   2. AGENTS DIRECTORY REDESIGN (High-Fashion Editorial Agency Directory)
+   2. AGENTS DIRECTORY & PROFILES
    -------------------------------------------------------------------------- */
 .agents-hero-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
-  gap: 4rem;
+  gap: clamp(2rem, 4vw, 4rem);
   align-items: center;
-  margin-bottom: 5rem;
+  margin-bottom: clamp(3rem, 5vw, 5rem);
 }
 
 .agents-hero-text h1 {
-  font-size: clamp(3rem, 6.5vw, 5.5rem);
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
   line-height: 1.02;
   margin-top: 0.25rem;
   margin-bottom: 1.25rem;
@@ -165,11 +236,12 @@
 .specialty-nav-bar {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 1.25rem;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: 1rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .specialty-tab-btn {
@@ -184,10 +256,13 @@
   cursor: pointer;
   white-space: nowrap;
   transition: color var(--transition-fast);
+  padding: 0.4rem 0.25rem;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
 }
 
-.specialty-tab-btn.active,
-.specialty-tab-btn:hover {
+.specialty-tab-btn.active, .specialty-tab-btn:hover {
   color: var(--text-primary);
 }
 
@@ -195,12 +270,12 @@
 .featured-advisor-spotlight {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
-  gap: 4.5rem;
+  gap: clamp(2rem, 4vw, 4.5rem);
   align-items: center;
-  padding: 4rem;
+  padding: clamp(2rem, 4vw, 4rem);
   background-color: var(--bg-surface);
   border: 1px solid var(--border-color);
-  margin-bottom: 5rem;
+  margin-bottom: clamp(3rem, 5vw, 5rem);
 }
 
 .featured-advisor-portrait {
@@ -222,6 +297,7 @@
   flex-direction: column;
   position: relative;
   transition: transform var(--transition-normal);
+  width: 100%;
 }
 
 .agent-portrait-wrap {
@@ -290,7 +366,39 @@
 .agent-editorial-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3.5rem 2.5rem;
+  gap: clamp(2rem, 3.5vw, 3.5rem) clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+/* Individual Agent Profile Page */
+.agent-profile-hero {
+  display: grid;
+  grid-template-columns: min(420px, 40%) 1fr;
+  gap: clamp(2.5rem, 5vw, 5rem);
+  align-items: start;
+  margin-bottom: clamp(3rem, 5vw, 5rem);
+}
+
+.agent-profile-portrait {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background-color: var(--bg-surface-alt);
+}
+
+.agent-profile-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.agent-quote-block {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.35;
+  padding-left: 1.75rem;
+  border-left: 2px solid var(--text-primary);
+  margin: 1.75rem 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -300,12 +408,12 @@
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 1.25rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
 }
 
 .gallery-hero-photo {
   width: 100%;
-  height: 520px;
+  height: clamp(320px, 45vw, 520px);
   overflow: hidden;
   cursor: pointer;
   background-color: var(--bg-surface-alt);
@@ -326,7 +434,7 @@
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-  height: 520px;
+  height: clamp(320px, 45vw, 520px);
 }
 
 .gallery-side-photo {
@@ -350,14 +458,14 @@
 
 .property-details-editorial-layout {
   display: grid;
-  grid-template-columns: 1fr 380px;
-  gap: 5rem;
+  grid-template-columns: 1fr min(380px, 35%);
+  gap: clamp(2.5rem, 5vw, 5rem);
   align-items: start;
 }
 
 .detail-price-text {
   font-family: var(--font-sans);
-  font-size: clamp(2.4rem, 4vw, 3.6rem);
+  font-size: clamp(2rem, 3.8vw, 3.6rem);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
@@ -372,22 +480,34 @@
   padding: 1.1rem 0;
   border-bottom: 1px solid var(--border-color);
   font-size: 0.95rem;
+  gap: 1rem;
+}
+
+/* Journal Grid */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+}
+
+.journal-card {
+  width: 100%;
 }
 
 /* Footer Editorial */
 .site-footer {
   background-color: var(--bg-surface);
   border-top: 1px solid var(--border-color);
-  padding-top: 5rem;
-  padding-bottom: 3rem;
+  padding-top: clamp(3rem, 6vw, 5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
   margin-top: auto;
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr repeat(4, 1fr);
-  gap: 3.5rem;
-  margin-bottom: 4rem;
+  gap: clamp(2rem, 3.5vw, 3.5rem);
+  margin-bottom: clamp(2.5rem, 4vw, 4rem);
 }
 
 .footer-col h5 {
@@ -397,7 +517,7 @@
   text-transform: uppercase;
   letter-spacing: 0.18em;
   color: var(--text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 .footer-links {
@@ -420,4 +540,6 @@
   padding-top: 1.75rem;
   font-size: 0.85rem;
   color: var(--text-muted);
+  flex-wrap: wrap;
+  gap: 1rem;
 }

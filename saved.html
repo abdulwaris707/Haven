@@ -1,12 +1,10 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Saved Properties — HAVEN Real Estate</title>
-  <meta name="description"
-    content="Manage your favorite saved residences, compare specs, and schedule private viewings.">
+  <meta name="description" content="Manage your favorite saved residences, compare specs, and schedule private viewings.">
 
   <!-- CSS Stylesheets -->
   <link rel="stylesheet" href="css/global.css">
@@ -17,18 +15,17 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-
 <body id="saved-properties-page">
 
   <!-- Header -->
   <header id="site-header"></header>
 
-  <main class="section">
+  <main class="section" style="padding-top: clamp(2.5rem, 5vw, 4rem);">
     <div class="container">
-      <div class="section-header between">
+      <div class="section-header between" style="margin-bottom: clamp(2rem, 4vw, 3.5rem);">
         <div>
           <span class="eyebrow">SAVED COLLECTION</span>
-          <h1 style="font-size: clamp(2.2rem, 4vw, 3.5rem);" id="saved-header-title">Saved Properties</h1>
+          <h1 style="font-size: clamp(2.2rem, 4.5vw, 3.8rem);" id="saved-header-title">Saved Properties</h1>
         </div>
 
         <button class="btn btn-outline btn-sm" id="btn-clear-all-saved" style="display: none;">
@@ -36,7 +33,7 @@
         </button>
       </div>
 
-      <div class="properties-grid" id="saved-properties-grid">
+      <div class="asymmetrical-properties-grid" id="saved-properties-grid">
         <!-- Dynamically rendered via JS -->
       </div>
     </div>
@@ -88,10 +85,9 @@
 
         if (savedProps.length === 0) {
           gridContainer.innerHTML = `
-            <div class="empty-state" style="grid-column: 1 / -1;">
-              <div class="empty-state-icon"><i data-lucide="heart-off"></i></div>
-              <h3 class="empty-state-title">No saved properties yet</h3>
-              <p class="empty-state-text">Start exploring luxury homes, villas, and penthouses, and save the ones you love.</p>
+            <div class="empty-state" style="grid-column: 1 / -1; padding: 4rem 1.5rem; text-align: center;">
+              <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 0.5rem;">No saved properties yet</h3>
+              <p class="empty-state-text" style="color: var(--text-muted); margin-bottom: 1.5rem;">Start exploring luxury homes, villas, and penthouses, and save the ones you love.</p>
               <a href="properties.html" class="btn btn-primary">Discover Properties</a>
             </div>
           `;
@@ -102,16 +98,15 @@
         }
       }
 
-      return {
-        init: render,
-        refresh: render
-      };
+      return { render };
     })();
 
     document.addEventListener('DOMContentLoaded', () => {
-      window.HavenSavedController.init();
+      window.HavenSavedController.render();
+      window.addEventListener('haven:favorites-changed', () => {
+        window.HavenSavedController.render();
+      });
     });
   </script>
 </body>
-
 </html>
