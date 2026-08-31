@@ -35,7 +35,7 @@ window.HavenAccountController = (function () {
               <i data-lucide="heart"></i>
             </div>
             <div>
-              <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;">${favs.length}</div>
+              <div style="font-family: var(--font-sans); font-size: 1.4rem; font-weight: 800;">${favs.length}</div>
               <div style="font-size: 0.85rem; color: var(--text-muted);">Saved Homes</div>
             </div>
           </a>
@@ -45,7 +45,7 @@ window.HavenAccountController = (function () {
               <i data-lucide="calendar"></i>
             </div>
             <div>
-              <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;">${inqs.length}</div>
+              <div style="font-family: var(--font-sans); font-size: 1.4rem; font-weight: 800;">${inqs.length}</div>
               <div style="font-size: 0.85rem; color: var(--text-muted);">Viewing Inquiries</div>
             </div>
           </a>
@@ -55,7 +55,7 @@ window.HavenAccountController = (function () {
               <i data-lucide="home"></i>
             </div>
             <div>
-              <div style="font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;">${listings.length}</div>
+              <div style="font-family: var(--font-sans); font-size: 1.4rem; font-weight: 800;">${listings.length}</div>
               <div style="font-size: 0.85rem; color: var(--text-muted);">Seller Listings</div>
             </div>
           </div>

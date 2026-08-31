@@ -47,7 +47,7 @@ window.HavenInquiriesController = (function () {
                   <span class="badge ${badgeClass}">${inq.status}</span>
                   <span style="font-size: 0.8rem; color: var(--text-muted);">Ref: ${inq.id}</span>
                 </div>
-                <h4 style="font-family: var(--font-serif); font-size: 1.35rem;">${inq.propertyTitle}</h4>
+                <h4 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700;">${inq.propertyTitle}</h4>
                 <div style="font-size: 0.875rem; color: var(--text-muted);">${inq.propertyLocation}</div>
               </div>
 

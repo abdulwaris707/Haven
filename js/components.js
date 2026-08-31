@@ -389,7 +389,7 @@ window.HavenComponents = (function () {
           <button id="close-search-modal" class="action-icon-btn" aria-label="Close Search Modal"><i data-lucide="x"></i></button>
         </div>
 
-        <h2 style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3.5vw, 2.2rem); margin-bottom: 1.5rem;">What are you looking for?</h2>
+        <h2 style="font-family: var(--font-sans); font-size: clamp(1.4rem, 2.5vw, 1.8rem); font-weight: 800; margin-bottom: 1.5rem;">What are you looking for?</h2>
 
         <form id="modal-search-form" style="display: flex; flex-direction: column; gap: 1.5rem;">
           <div style="display: flex; gap: 0.5rem; align-items: center;">

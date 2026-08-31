@@ -1,85 +1,86 @@
 /* ==========================================================================
-   HAVEN — Luxury Architectural Editorial & Marketplace Design System
-   Visual Principle: Photography + Typography + Generous Whitespace
+   HAVEN — Modern Clean Real Estate Marketplace Design System
+   Simple, Highly Readable & Accessible Modern Typography
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap');
 
 :root {
-  /* Restrained Editorial Color System - Light Theme */
-  --bg-primary: #F4F2ED;            /* Warm Architectural Neutral */
+  /* Restrained Neutral Palette - Light Theme */
+  --bg-primary: #F7F6F2;            /* Clean Warm Neutral */
   --bg-surface: #FFFFFF;
-  --bg-surface-alt: #EBE8E1;
-  --bg-overlay: rgba(23, 23, 23, 0.6);
+  --bg-surface-alt: #EFECE6;
+  --bg-overlay: rgba(17, 24, 39, 0.6);
 
-  --text-primary: #171717;          /* Deep Charcoal */
-  --text-secondary: #4A4843;
-  --text-muted: #66635D;            /* Muted Earth */
+  --text-primary: #111827;          /* High-Contrast Charcoal / Near-Black */
+  --text-secondary: #374151;        /* Highly Readable Dark Gray */
+  --text-muted: #6B7280;            /* Neutral Medium Gray */
   --text-inverse: #FFFFFF;
 
-  --border-color: #D9D5CD;          /* Hairline Subtle Border */
-  --border-light: #E5E1D8;
-  --border-dark: #171717;
+  --border-color: #E5E7EB;          /* Clean Modern Border */
+  --border-light: #F3F4F6;
+  --border-dark: #111827;
 
-  --accent-color: #46584B;          /* Restrained Deep Muted Sage */
-  --accent-hover: #354339;
-  --accent-light: #E7ECE8;
-  --accent-gold: #C5A059;
+  --accent-color: #1F2937;          /* Classic Modern Slate */
+  --accent-hover: #111827;
+  --accent-light: #F3F4F6;
+  --accent-gold: #B45309;
 
-  --danger-color: #9E3A3A;
-  --success-color: #3B6B52;
+  --danger-color: #DC2626;
+  --success-color: #16A34A;
 
-  /* Typography System */
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  /* Modern Readable Typography System */
+  --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
   /* Elevation & Shadows */
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.03);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.05);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.08);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.08);
 
   /* Layout & Spacing */
   --container-max: 1440px;
   --container-narrow: 920px;
-  --header-height: 78px;
+  --header-height: 72px;
   --header-height-scrolled: 64px;
-  --radius-sm: 2px;
-  --radius-md: 4px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
   --radius-pill: 9999px;
 
   /* Transitions */
-  --transition-fast: 180ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-normal: 300ms cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-slow: 500ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
 }
 
-/* Dark Editorial Theme */
+/* Dark Theme */
 [data-theme="dark"] {
-  --bg-primary: #171715;
-  --bg-surface: #24231F;
-  --bg-surface-alt: #2D2C28;
+  --bg-primary: #0F172A;
+  --bg-surface: #1E293B;
+  --bg-surface-alt: #334155;
   --bg-overlay: rgba(0, 0, 0, 0.75);
 
-  --text-primary: #F1EEE8;
-  --text-secondary: #C4C0B7;
-  --text-muted: #96938C;
-  --text-inverse: #171715;
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-inverse: #0F172A;
 
-  --border-color: #363430;
-  --border-light: #2A2925;
-  --border-dark: #F1EEE8;
+  --border-color: #334155;
+  --border-light: #1E293B;
+  --border-dark: #F8FAFC;
 
-  --accent-color: #5C7363;
-  --accent-hover: #718D7A;
-  --accent-light: #242C26;
-  --accent-gold: #D6B26A;
+  --accent-color: #38BDF8;
+  --accent-hover: #0284C7;
+  --accent-light: #1E293B;
+  --accent-gold: #FBBF24;
 
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
 }
 
-/* CSS Reset & Universal Box Sizing */
+/* Universal Reset */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -108,32 +109,32 @@ body {
   width: 100%;
 }
 
-/* Lock body scroll when mobile menu or modal is open */
+/* Body Scroll Lock */
 body.menu-open,
 body.modal-open {
   overflow: hidden !important;
   touch-action: none;
 }
 
-/* Typography Hierarchy with Fluid Clamp */
+/* Clean Readable Headings (Sans-Serif) */
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 400;
-  line-height: 1.12;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  line-height: 1.2;
   color: var(--text-primary);
-  letter-spacing: -0.015em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-h1 { font-size: clamp(2.4rem, 5.5vw, 5.25rem); }
-h2 { font-size: clamp(1.85rem, 4vw, 3.6rem); }
-h3 { font-size: clamp(1.4rem, 2.5vw, 2.2rem); }
-h4 { font-size: clamp(1.15rem, 1.8vw, 1.65rem); }
+h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+h2 { font-size: clamp(1.6rem, 3.2vw, 2.5rem); }
+h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); }
+h4 { font-size: clamp(1.05rem, 1.5vw, 1.35rem); }
 
 p {
   color: var(--text-secondary);
-  font-size: clamp(0.95rem, 1.1vw, 1.05rem);
-  line-height: 1.75;
+  font-size: clamp(0.95rem, 1.1vw, 1.025rem);
+  line-height: 1.7;
 }
 
 a {
@@ -144,7 +145,7 @@ a {
 
 button, input, select, textarea {
   font-family: var(--font-sans);
-  font-size: 1rem; /* 16px to avoid mobile auto-zoom */
+  font-size: 1rem;
   color: inherit;
   background: none;
   border: none;
@@ -161,13 +162,13 @@ img {
   display: block;
 }
 
-/* Focus Visible for Keyboard Accessibility */
+/* Accessible Focus States */
 :focus-visible {
   outline: 2px solid var(--accent-color);
   outline-offset: 3px;
 }
 
-/* Price Typography Utility (Crisp Tabular Sans-Serif) */
+/* Numeric & Price Typography Utility */
 .price-text {
   font-family: var(--font-sans) !important;
   font-weight: 700 !important;
@@ -176,7 +177,7 @@ img {
   color: var(--text-primary) !important;
 }
 
-/* Fluid Container Layout */
+/* Responsive Containers */
 .container {
   width: min(100% - clamp(2rem, 5vw, 5rem), var(--container-max));
   margin-left: auto;
@@ -189,14 +190,14 @@ img {
   margin-right: auto;
 }
 
-/* Fluid Section Spacing */
+/* Spacing */
 .section {
-  padding-top: clamp(3.5rem, 7vw, 6rem);
-  padding-bottom: clamp(3.5rem, 7vw, 6rem);
+  padding-top: clamp(3.5rem, 6vw, 5.5rem);
+  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
 }
 
 .section-header {
-  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+  margin-bottom: clamp(2rem, 4vw, 3rem);
 }
 
 .section-header.between {
@@ -210,19 +211,19 @@ img {
 .eyebrow {
   font-family: var(--font-sans);
   font-size: 0.72rem;
-  font-weight: 600;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   color: var(--text-muted);
   display: block;
-  margin-bottom: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
-/* Scroll Reveal Animations */
+/* Scroll Reveals */
 .reveal-on-scroll {
   opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 600ms cubic-bezier(0.16, 1, 0.3, 1), transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(16px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
   will-change: opacity, transform;
 }
 
@@ -237,10 +238,10 @@ img {
   height: 1px;
   background-color: var(--border-color);
   border: none;
-  margin: clamp(2rem, 4vw, 3.5rem) 0;
+  margin: clamp(2rem, 4vw, 3rem) 0;
 }
 
-/* Reduced Motion Support */
+/* Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;

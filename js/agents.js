@@ -122,7 +122,7 @@ window.HavenAgentsController = (function () {
     if (list.length === 0) {
       gridContainer.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center;">
-          <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem;">No Advisors Match Your Criteria</h3>
+          <h3 class="empty-state-title" style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">No Advisors Match Your Criteria</h3>
           <p class="empty-state-text" style="color: var(--text-muted);">Try selecting a different specialty or location filter.</p>
         </div>
       `;
@@ -212,7 +212,7 @@ window.HavenAgentsController = (function () {
       <!-- Testimonial Section -->
       <div style="background-color: var(--bg-surface); border: 1px solid var(--border-color); padding: clamp(2rem, 5vw, 4rem); margin-bottom: clamp(3rem, 5vw, 5rem); text-align: center;">
         <span class="eyebrow">CLIENT VERIFIED TESTIMONIAL</span>
-        <blockquote style="font-family: var(--font-serif); font-size: clamp(1.6rem, 3.2vw, 2.5rem); font-style: italic; max-width: 820px; margin: 1rem auto 1.5rem; line-height: 1.35;">
+        <blockquote style="font-family: var(--font-sans); font-size: clamp(1.25rem, 2.5vw, 1.6rem); font-weight: 500; max-width: 820px; margin: 1rem auto 1.5rem; line-height: 1.45;">
           "${agent.name.split(' ')[0]} understood exactly what our family needed. The acquisition was executed with complete discretion and structural integrity."
         </blockquote>
         <div style="font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--text-muted);">

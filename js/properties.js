@@ -247,7 +247,7 @@ window.HavenPropertiesController = (function () {
     if (properties.length === 0) {
       gridContainer.innerHTML = `
         <div class="empty-state" style="grid-column: 1 / -1; padding: 3rem 1.5rem; text-align: center;">
-          <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem;">No Residences Match Your Filter Criteria</h3>
+          <h3 class="empty-state-title" style="font-family: var(--font-sans); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">No Residences Match Your Filter Criteria</h3>
           <p class="empty-state-text" style="color: var(--text-muted); font-size: 0.95rem;">Try switching between For Sale / For Rent or resetting location filters.</p>
         </div>
       `;

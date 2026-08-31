@@ -18,7 +18,7 @@ window.HavenPropertyDetailController = (function () {
       document.getElementById('property-detail-main').innerHTML = `
         <div class="container section">
           <div class="empty-state" style="padding: 4rem 2rem; text-align: center;">
-            <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 2rem; margin-bottom: 0.5rem;">Property Not Found</h3>
+            <h3 class="empty-state-title" style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">Property Not Found</h3>
             <p class="empty-state-text" style="color: var(--text-muted); margin-bottom: 1.5rem;">The requested residence could not be retrieved.</p>
             <a href="properties.html" class="btn btn-primary">Discover Properties</a>
           </div>
@@ -102,19 +102,19 @@ window.HavenPropertyDetailController = (function () {
         <div class="property-specs-grid" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; margin-bottom: clamp(2.5rem, 4vw, 4rem);">
           <div>
             <span class="eyebrow">BEDROOMS</span>
-            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${prop.bedrooms || 'N/A'}</div>
+            <div style="font-family: var(--font-sans); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800;">${prop.bedrooms || 'N/A'}</div>
           </div>
           <div>
             <span class="eyebrow">BATHROOMS</span>
-            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${prop.bathrooms || 'N/A'}</div>
+            <div style="font-family: var(--font-sans); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800;">${prop.bathrooms || 'N/A'}</div>
           </div>
           <div>
             <span class="eyebrow">TOTAL AREA</span>
-            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${window.HavenUtils.formatNumber(prop.squareFeet)} SQ FT</div>
+            <div style="font-family: var(--font-sans); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800;">${window.HavenUtils.formatNumber(prop.squareFeet)} SQ FT</div>
           </div>
           <div>
             <span class="eyebrow">PARKING BAYS</span>
-            <div style="font-family: var(--font-serif); font-size: clamp(1.8rem, 3vw, 2.5rem);">${prop.parking || 2}</div>
+            <div style="font-family: var(--font-sans); font-size: clamp(1.4rem, 2.5vw, 2rem); font-weight: 800;">${prop.parking || 2}</div>
           </div>
         </div>
 
@@ -211,7 +211,7 @@ window.HavenPropertyDetailController = (function () {
             <div style="display: flex; align-items: center; gap: 1rem;">
               <img src="${agent.photo}" alt="${agent.name}" style="width: 72px; height: 72px; object-fit: cover; border-radius: 50%;">
               <div>
-                <h4 style="font-family: var(--font-serif); font-size: 1.4rem; margin-bottom: 0.1rem;">${agent.name}</h4>
+                <h4 style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 700; margin-bottom: 0.1rem;">${agent.name}</h4>
                 <div style="font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase;">${agent.title}</div>
                 <div style="font-size: 0.78rem; color: var(--text-primary); font-weight: 600;">${agent.agency}</div>
               </div>
@@ -379,7 +379,7 @@ window.HavenPropertyDetailController = (function () {
     backdrop.innerHTML = `
       <div class="modal-card" style="padding: clamp(1.5rem, 4vw, 2.5rem);">
         <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem;">
-          <h3 style="font-family: var(--font-serif); font-size: clamp(1.5rem, 3vw, 1.8rem);">Schedule Private Viewing</h3>
+          <h3 style="font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700;">Schedule Private Viewing</h3>
           <button id="close-inquiry-modal" class="action-icon-btn" aria-label="Close Viewing Modal"><i data-lucide="x"></i></button>
         </div>
         <form id="inquiry-form" style="display: flex; flex-direction: column; gap: 1.25rem;">

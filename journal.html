@@ -155,7 +155,7 @@
         if (filtered.length === 0) {
           gridContainer.innerHTML = `
             <div class="empty-state" style="grid-column: 1 / -1; padding: 3rem 1rem; text-align: center;">
-              <h3 class="empty-state-title" style="font-family: var(--font-serif); font-size: 1.8rem; margin-bottom: 0.5rem;">No Essays Found</h3>
+              <h3 class="empty-state-title" style="font-family: var(--font-sans); font-size: 1.5rem; font-weight: 700; margin-bottom: 0.5rem;">No Essays Found</h3>
               <p class="empty-state-text" style="color: var(--text-muted);">Select another editorial category above.</p>
             </div>
           `;
@@ -169,7 +169,7 @@
                 <img src="${art.image}" alt="${art.title}" loading="lazy" style="width: 100%; height: 100%; object-fit: cover;">
               </div>
               <span class="eyebrow" style="font-size: 0.7rem; color: var(--text-muted);">${art.category} • ${art.readTime}</span>
-              <h3 style="font-family: var(--font-serif); font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.2; margin-top: 0.2rem; margin-bottom: 0.75rem;">
+              <h3 style="font-family: var(--font-sans); font-size: 1.25rem; font-weight: 700; line-height: 1.35; margin-top: 0.2rem; margin-bottom: 0.75rem;">
                 <a href="#" class="btn-read-essay" data-id="${art.id}">${art.title}</a>
               </h3>
               <p style="font-size: 0.925rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 1.5rem;">${art.excerpt}</p>
@@ -224,7 +224,7 @@
 
           <div style="margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--border-color); padding-top: 2rem; text-align: center;">
             <span class="eyebrow">PUBLISHED IN HAVEN JOURNAL</span>
-            <div style="font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; margin-top: 0.5rem;">"Homes with character. Spaces with a story."</div>
+            <div style="font-family: var(--font-sans); font-size: 1.15rem; font-weight: 600; margin-top: 0.5rem;">"Homes with character. Spaces with a story."</div>
           </div>
         `;
 

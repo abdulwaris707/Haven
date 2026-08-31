@@ -109,7 +109,7 @@ window.HavenCompare = (function () {
     backdrop.innerHTML = `
       <div class="modal-card" style="max-width: 900px;">
         <div class="modal-header">
-          <h3 style="font-family: var(--font-serif); font-size: 1.6rem;">Property Specs Comparison</h3>
+          <h3 style="font-family: var(--font-sans); font-size: 1.35rem; font-weight: 700;">Property Specs Comparison</h3>
           <button id="close-compare-modal" class="action-icon-btn"><i data-lucide="x"></i></button>
         </div>
         <div class="modal-body" style="overflow-x: auto;">
