@@ -1,6 +1,6 @@
 /**
  * HAVEN — Redesigned UI Components & Template Renderers
- * Editorial Identity: Cormorant Garamond Serif Logo Wordmark, Fluid Header, Accessible Mobile Drawer
+ * Editorial Identity: Cormorant Garamond Serif Logo Wordmark, Fluid Header, Accessible Luxury Mobile Drawer
  */
 
 window.HavenComponents = (function () {
@@ -8,6 +8,7 @@ window.HavenComponents = (function () {
 
   function renderHeader(activePage = 'home') {
     const favCount = window.HavenStorage ? window.HavenStorage.getFavorites().length : 0;
+    const currentTheme = window.HavenStorage ? window.HavenStorage.getTheme() : 'light';
     const headerEl = document.getElementById('site-header');
     if (!headerEl) return;
 
@@ -18,6 +19,7 @@ window.HavenComponents = (function () {
           HAVEN
         </a>
 
+        <!-- Desktop Navigation Bar -->
         <nav class="nav-desktop" aria-label="Main Navigation">
           <a href="properties.html?type=buy" class="nav-link ${activePage === 'buy' ? 'active' : ''}">BUY</a>
           <a href="properties.html?type=rent" class="nav-link ${activePage === 'rent' ? 'active' : ''}">RENT</a>
@@ -26,7 +28,8 @@ window.HavenComponents = (function () {
           <a href="journal.html" class="nav-link ${activePage === 'journal' ? 'active' : ''}">JOURNAL</a>
         </nav>
 
-        <div class="header-actions">
+        <!-- Desktop Action Controls -->
+        <div class="header-desktop-actions">
           <button class="header-action-text" id="header-search-trigger" title="Search HAVEN" aria-label="Open Search">
             <i data-lucide="search" style="width: 16px; height: 16px;"></i> <span>SEARCH</span>
           </button>
@@ -41,17 +44,19 @@ window.HavenComponents = (function () {
           </a>
 
           <button id="header-theme-toggle" class="action-icon-btn" title="Toggle Theme" aria-label="Toggle Theme" style="width: 38px; height: 38px;">
-            <i data-lucide="${(window.HavenStorage && window.HavenStorage.getTheme() === 'dark') ? 'sun' : 'moon'}" style="width: 16px; height: 16px;"></i>
-          </button>
-
-          <button class="mobile-nav-toggle" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
-            <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
+            <i data-lucide="${currentTheme === 'dark' ? 'sun' : 'moon'}" style="width: 16px; height: 16px;"></i>
           </button>
         </div>
+
+        <!-- Mobile Clean Hamburger Toggle -->
+        <button class="mobile-nav-toggle" id="mobile-menu-btn" aria-label="Open Navigation Menu" aria-expanded="false">
+          <i data-lucide="menu" style="width: 16px; height: 16px;"></i>
+          <span>MENU</span>
+        </button>
       </div>
     `;
 
-    // Render Mobile Menu Drawer (Numbered Editorial Navigation)
+    // Render Redesigned Luxury Mobile Menu Drawer
     let mobileMenu = document.getElementById('mobile-menu-drawer');
     if (!mobileMenu) {
       mobileMenu = document.createElement('div');
@@ -64,43 +69,117 @@ window.HavenComponents = (function () {
     }
 
     mobileMenu.innerHTML = `
-      <div class="mobile-menu-header">
+      <!-- Mobile Drawer Top Bar -->
+      <div class="mobile-menu-topbar">
         <a href="index.html" class="brand-logo">HAVEN</a>
-        <button id="mobile-menu-close" class="action-icon-btn" aria-label="Close Navigation Menu"><i data-lucide="x"></i></button>
+        <button id="mobile-menu-close" class="mobile-menu-close-btn" aria-label="Close Navigation Menu">
+          <i data-lucide="x" style="width: 14px; height: 14px;"></i>
+          <span>CLOSE</span>
+        </button>
       </div>
 
-      <nav class="mobile-menu-links" aria-label="Mobile Links">
-        <div class="mobile-menu-item">
-          <span class="mobile-menu-num">01</span>
-          <a href="properties.html?type=buy" class="nav-link ${activePage === 'buy' ? 'active' : ''}">BUY</a>
-        </div>
-        <div class="mobile-menu-item">
-          <span class="mobile-menu-num">02</span>
-          <a href="properties.html?type=rent" class="nav-link ${activePage === 'rent' ? 'active' : ''}">RENT</a>
-        </div>
-        <div class="mobile-menu-item">
-          <span class="mobile-menu-num">03</span>
-          <a href="sell.html" class="nav-link ${activePage === 'sell' ? 'active' : ''}">SELL</a>
-        </div>
-        <div class="mobile-menu-item">
-          <span class="mobile-menu-num">04</span>
-          <a href="agents.html" class="nav-link ${activePage === 'agents' ? 'active' : ''}">AGENTS</a>
-        </div>
-        <div class="mobile-menu-item">
-          <span class="mobile-menu-num">05</span>
-          <a href="journal.html" class="nav-link ${activePage === 'journal' ? 'active' : ''}">JOURNAL</a>
-        </div>
-      </nav>
+      <!-- Mobile Drawer Body -->
+      <div class="mobile-menu-body">
+        
+        <!-- Inline Search Bar inside Drawer -->
+        <form id="mobile-drawer-search-form" class="mobile-menu-search-wrap">
+          <i data-lucide="search" style="width: 16px; height: 16px; color: var(--text-muted);"></i>
+          <input type="text" id="mobile-drawer-search-input" class="mobile-menu-search-input" placeholder="Search residences, cities, advisors..." autocomplete="off">
+          <button type="submit" class="btn btn-primary btn-sm" style="padding: 0.35rem 0.85rem; font-size: 0.7rem; min-height: 32px;">GO</button>
+        </form>
 
-      <div style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 2rem; display: flex; flex-direction: column; gap: 1.25rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-          <a href="saved.html" style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">SAVED COLLECTION (${favCount})</a>
-          <button id="mobile-theme-btn" class="btn btn-outline btn-sm" style="gap: 0.4rem; padding: 0.4rem 0.85rem;">
-            <i data-lucide="${(window.HavenStorage && window.HavenStorage.getTheme() === 'dark') ? 'sun' : 'moon'}" style="width: 14px; height: 14px;"></i>
-            <span id="mobile-theme-label">${(window.HavenStorage && window.HavenStorage.getTheme() === 'dark') ? 'LIGHT' : 'DARK'}</span>
-          </button>
+        <!-- Numbered Editorial Navigation Links -->
+        <nav class="mobile-menu-nav" aria-label="Mobile Navigation">
+          <a href="properties.html?type=buy" class="mobile-nav-row ${activePage === 'buy' ? 'active' : ''}">
+            <span class="mobile-nav-num">01</span>
+            <div class="mobile-nav-text-col">
+              <span class="mobile-nav-title">BUY RESIDENCES</span>
+              <span class="mobile-nav-sub">Villas, houses & prime land</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="mobile-nav-arrow" style="width: 18px; height: 18px;"></i>
+          </a>
+
+          <a href="properties.html?type=rent" class="mobile-nav-row ${activePage === 'rent' ? 'active' : ''}">
+            <span class="mobile-nav-num">02</span>
+            <div class="mobile-nav-text-col">
+              <span class="mobile-nav-title">RENT SPACES</span>
+              <span class="mobile-nav-sub">Lofts, penthouses & apartments</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="mobile-nav-arrow" style="width: 18px; height: 18px;"></i>
+          </a>
+
+          <a href="sell.html" class="mobile-nav-row ${activePage === 'sell' ? 'active' : ''}">
+            <span class="mobile-nav-num">03</span>
+            <div class="mobile-nav-text-col">
+              <span class="mobile-nav-title">SELL WITH HAVEN</span>
+              <span class="mobile-nav-sub">Valuation estimator & listing</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="mobile-nav-arrow" style="width: 18px; height: 18px;"></i>
+          </a>
+
+          <a href="agents.html" class="mobile-nav-row ${activePage === 'agents' ? 'active' : ''}">
+            <span class="mobile-nav-num">04</span>
+            <div class="mobile-nav-text-col">
+              <span class="mobile-nav-title">OUR ADVISORS</span>
+              <span class="mobile-nav-sub">Licensed property specialists</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="mobile-nav-arrow" style="width: 18px; height: 18px;"></i>
+          </a>
+
+          <a href="journal.html" class="mobile-nav-row ${activePage === 'journal' ? 'active' : ''}">
+            <span class="mobile-nav-num">05</span>
+            <div class="mobile-nav-text-col">
+              <span class="mobile-nav-title">HAVEN JOURNAL</span>
+              <span class="mobile-nav-sub">Architectural essays & culture</span>
+            </div>
+            <i data-lucide="arrow-up-right" class="mobile-nav-arrow" style="width: 18px; height: 18px;"></i>
+          </a>
+        </nav>
+
+        <!-- User Hub Quick Action Cards (Saved, Inquiries, Account) -->
+        <div class="mobile-menu-user-hub">
+          <span class="eyebrow" style="margin-bottom: 0.75rem;">ACCOUNT & SAVED</span>
+          <div class="mobile-user-grid">
+            <a href="saved.html" class="mobile-user-card">
+              <div style="display: flex; align-items: center; gap: 0.65rem;">
+                <i data-lucide="heart" style="width: 16px; height: 16px; color: var(--accent-color);"></i>
+                <span>Saved Collection</span>
+              </div>
+              <span class="mobile-user-badge">${favCount}</span>
+            </a>
+
+            <a href="inquiries.html" class="mobile-user-card">
+              <div style="display: flex; align-items: center; gap: 0.65rem;">
+                <i data-lucide="calendar" style="width: 16px; height: 16px; color: var(--accent-color);"></i>
+                <span>Viewing Inquiries</span>
+              </div>
+              <i data-lucide="chevron-right" style="width: 14px; height: 14px; color: var(--text-muted);"></i>
+            </a>
+
+            <a href="account.html" class="mobile-user-card">
+              <div style="display: flex; align-items: center; gap: 0.65rem;">
+                <i data-lucide="user" style="width: 16px; height: 16px; color: var(--accent-color);"></i>
+                <span>Preferences & Theme</span>
+              </div>
+              <i data-lucide="chevron-right" style="width: 14px; height: 14px; color: var(--text-muted);"></i>
+            </a>
+          </div>
         </div>
-        <a href="account.html" style="font-size: 0.85rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;">ACCOUNT PREFERENCES</a>
+      </div>
+
+      <!-- Mobile Drawer Footer & Theme Segment Switcher -->
+      <div class="mobile-menu-footer">
+        <div class="mobile-theme-switch-bar">
+          <span style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--text-muted);">THEME</span>
+          <div class="intent-segment-switcher">
+            <button type="button" class="intent-tab-btn ${currentTheme === 'light' ? 'active' : ''}" id="mobile-theme-light-btn">☀️ LIGHT</button>
+            <button type="button" class="intent-tab-btn ${currentTheme === 'dark' ? 'active' : ''}" id="mobile-theme-dark-btn">🌙 DARK</button>
+          </div>
+        </div>
+
+        <div style="font-size: 0.78rem; color: var(--text-muted); font-style: italic; text-align: center; border-top: 1px solid var(--border-light); padding-top: 0.85rem;">
+          "Homes with character. Spaces with a story."
+        </div>
       </div>
     `;
 
@@ -139,21 +218,42 @@ window.HavenComponents = (function () {
       }
     });
 
-    // Close mobile menu when clicking any navigation link inside it
+    // Close mobile menu when clicking navigation links inside it
     mobileMenu.querySelectorAll('a').forEach(link => {
       link.addEventListener('click', closeDrawer);
     });
 
-    // Mobile theme toggle button
-    const mobileThemeBtn = document.getElementById('mobile-theme-btn');
-    if (mobileThemeBtn && window.HavenStorage) {
-      mobileThemeBtn.addEventListener('click', () => {
-        const current = window.HavenStorage.getTheme();
-        const next = current === 'dark' ? 'light' : 'dark';
-        window.HavenStorage.setTheme(next);
-        document.documentElement.setAttribute('data-theme', next);
+    // Mobile inline search form submit
+    const drawerSearchForm = document.getElementById('mobile-drawer-search-form');
+    const drawerSearchInput = document.getElementById('mobile-drawer-search-input');
+    if (drawerSearchForm && drawerSearchInput) {
+      drawerSearchForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const query = drawerSearchInput.value.trim();
+        closeDrawer();
+        if (query) {
+          window.location.href = `properties.html?search=${encodeURIComponent(query)}`;
+        } else {
+          window.location.href = `properties.html`;
+        }
+      });
+    }
+
+    // Mobile theme switcher buttons
+    const lightBtn = document.getElementById('mobile-theme-light-btn');
+    const darkBtn = document.getElementById('mobile-theme-dark-btn');
+    if (lightBtn && darkBtn && window.HavenStorage) {
+      lightBtn.addEventListener('click', () => {
+        window.HavenStorage.setTheme('light');
+        document.documentElement.setAttribute('data-theme', 'light');
         renderHeader(activePage);
-        if (window.HavenUtils) window.HavenUtils.createToast(`Theme updated to ${next}`, 'info');
+        if (window.HavenUtils) window.HavenUtils.createToast('Theme updated to light', 'info');
+      });
+      darkBtn.addEventListener('click', () => {
+        window.HavenStorage.setTheme('dark');
+        document.documentElement.setAttribute('data-theme', 'dark');
+        renderHeader(activePage);
+        if (window.HavenUtils) window.HavenUtils.createToast('Theme updated to dark', 'info');
       });
     }
 
@@ -165,9 +265,7 @@ window.HavenComponents = (function () {
         const next = current === 'dark' ? 'light' : 'dark';
         window.HavenStorage.setTheme(next);
         document.documentElement.setAttribute('data-theme', next);
-        const icon = themeBtn.querySelector('i');
-        if (icon) icon.setAttribute('data-lucide', next === 'dark' ? 'sun' : 'moon');
-        if (window.lucide) window.lucide.createIcons({ props: {}, nameAttr: 'data-lucide' });
+        renderHeader(activePage);
         if (window.HavenUtils) window.HavenUtils.createToast(`Theme updated to ${next}`, 'info');
       });
     }

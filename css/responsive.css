@@ -31,17 +31,17 @@
    2. TABLET LANDSCAPE & SMALL LAPTOP (<= 1024px)
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-  /* Navigation */
+  /* Navigation — Hide desktop links and desktop action icons */
   .nav-desktop {
+    display: none !important;
+  }
+
+  .header-desktop-actions {
     display: none !important;
   }
 
   .mobile-nav-toggle {
     display: inline-flex !important;
-  }
-
-  .header-actions {
-    gap: 0.5rem;
   }
 
   /* Homepage Sections */
@@ -145,6 +145,8 @@
 @media (max-width: 768px) {
   .site-header {
     height: 68px;
+    padding-left: clamp(1rem, 4vw, 1.75rem);
+    padding-right: clamp(1rem, 4vw, 1.75rem);
   }
 
   .asymmetrical-properties-grid {
@@ -241,10 +243,6 @@
 
   .brand-logo {
     font-size: 1.75rem;
-  }
-
-  .header-action-text span {
-    display: none;
   }
 
   .hero-text-content h1 {
